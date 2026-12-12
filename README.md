@@ -62,7 +62,7 @@ CashFlow AI gives educational estimates. It is not financial advice.
 | Backend | Python 3.9+ standard library HTTP server |
 | Database | SQLite locally, PostgreSQL (`psycopg` 3) in production |
 | AI | Featherless AI, OpenAI-compatible API |
-| Hosting | Render (`render.yaml` blueprint) |
+| Hosting | Render (`render.yaml`) or Vercel (`vercel.json`) |
 
 ### Architecture
 ```mermaid
@@ -141,6 +141,12 @@ The purchase check is calculated in code: **red** if money runs short, **yellow*
 
 The free plan suits demos only: the service sleeps when idle and free Postgres databases expire.
 
+### Deploy on Vercel
+1. Create a Postgres database (for example Neon, from Vercel's **Storage** tab) and use its pooled connection string.
+2. Import this repository and set `DATABASE_URL`, `FEATHERLESS_API_KEY` and `CONTACT_EMAIL`. `vercel.json` handles the rest.
+
+On Vercel, chat replies may arrive all at once instead of word by word, and the per-minute limits apply per instance. The daily AI caps and sign-in limits are stored in the database.
+
 ### Backups
 ```bash
 python backend/backup.py                  # writes backups/cashflow-<time>.json
@@ -150,6 +156,7 @@ The file holds every user's records and password hashes, so keep it private. For
 
 ### Project layout
 ```
+api/index.py      Vercel entry point
 backend/          server.py (HTTP and API), db.py (storage), backup.py
 main frontend/    the app
   script.js         core app, forecast, risk, reports, chat

@@ -65,6 +65,12 @@ SCHEMA = [
         delay_adjustment INTEGER NOT NULL DEFAULT 0,
         PRIMARY KEY (user_id, id)
     )""",
+    # Failed sign-ins and sign-ups, where memory is not shared between instances (Vercel).
+    """CREATE TABLE IF NOT EXISTS rate_hits (
+        key TEXT NOT NULL,
+        at  {float} NOT NULL
+    )""",
+    "CREATE INDEX IF NOT EXISTS rate_hits_key ON rate_hits (key, at)",
     # No foreign key: deleting an account must not reset the site-wide daily AI cap.
     """CREATE TABLE IF NOT EXISTS ai_usage (
         day     TEXT NOT NULL,

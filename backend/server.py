@@ -129,10 +129,53 @@ class Throttle:
             self.hits.pop(key, None)
 
 
-login_throttle = Throttle()                        # per address + email
-email_throttle = Throttle(limit=30, window=3600)   # per email, whatever the address
-signup_throttle = Throttle(limit=5, window=3600)   # per address
-signup_total = Throttle(limit=100, window=3600)    # whole site
+class SharedThrottle(Throttle):
+    """The same limits kept in the database when running as separate instances (Vercel)."""
+
+    def __init__(self, name, limit=8, window=600):
+        super().__init__(limit, window)
+        self.name = name
+
+    def _count(self, conn, key):
+        return conn.execute("SELECT COUNT(*) AS n FROM rate_hits WHERE key = ? AND at > ?",
+                            (key, time.time() - self.window)).fetchone()["n"]
+
+    def _add(self, conn, key):
+        conn.execute("DELETE FROM rate_hits WHERE at < ?", (time.time() - 86400,))
+        conn.execute("INSERT INTO rate_hits (key, at) VALUES (?,?)", (key, time.time()))
+
+    def blocked(self, key):
+        if not os.environ.get("VERCEL"):
+            return super().blocked(key)
+        with db.connect() as conn:
+            return self._count(conn, f"{self.name}:{key}") >= self.limit
+
+    def fail(self, key):
+        if not os.environ.get("VERCEL"):
+            return super().fail(key)
+        with db.connect() as conn:
+            self._add(conn, f"{self.name}:{key}")
+
+    def take(self, key):
+        if not os.environ.get("VERCEL"):
+            return super().take(key)
+        with db.connect() as conn:
+            if self._count(conn, f"{self.name}:{key}") >= self.limit:
+                return False
+            self._add(conn, f"{self.name}:{key}")
+            return True
+
+    def clear(self, key):
+        if not os.environ.get("VERCEL"):
+            return super().clear(key)
+        with db.connect() as conn:
+            conn.execute("DELETE FROM rate_hits WHERE key = ?", (f"{self.name}:{key}",))
+
+
+login_throttle = SharedThrottle("login")                           # per address + email
+email_throttle = SharedThrottle("email", limit=30, window=3600)    # per email, any address
+signup_throttle = SharedThrottle("signup", limit=5, window=3600)   # per address
+signup_total = SharedThrottle("signups", limit=100, window=3600)   # whole site
 api_throttle = Throttle(limit=240, window=60)      # per address, every API call
 ai_throttle = Throttle(limit=10, window=60)        # per account
 
@@ -529,8 +572,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def client_ip(self):
         # Forwarding headers can be forged unless a trusted proxy sets them (Render does).
-        if os.environ.get("RENDER") or os.environ.get("TRUST_PROXY") == "1":
-            forwarded = self.headers.get("CF-Connecting-IP") or \
+        if os.environ.get("RENDER") or os.environ.get("VERCEL") or os.environ.get("TRUST_PROXY") == "1":
+            # Only Render sits behind Cloudflare; elsewhere that header could be forged.
+            forwarded = (os.environ.get("RENDER") and self.headers.get("CF-Connecting-IP")) or \
                 self.headers.get("X-Forwarded-For", "").split(",")[-1].strip()
             if forwarded:
                 return forwarded
@@ -691,6 +735,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         contact = os.environ.get("CONTACT_EMAIL", "").strip()
         page = (ROOT / "main frontend" / "privacy.html").read_text(encoding="utf-8")
         page = page.replace("{{CONTACT}}", html.escape(contact) or "the person who runs this website")
+        page = page.replace("{{HOST}}", "Vercel" if os.environ.get("VERCEL") else "Render")
         body = page.encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")

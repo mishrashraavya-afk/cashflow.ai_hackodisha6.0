@@ -41,6 +41,7 @@ You tell it how much money you have, what usually comes in and what usually goes
 - **Listen** instead of reading. Hindi and English voice is provided by gnani.ai; Odia uses your phone's own voice, where it has one.
 - **Download** reports and a copy of your records.
 - **Use it in three languages:** English, Hindi and Odia.
+- **Smooth animations**, switched off if your device asks for reduced motion.
 
 ### Demo or account?
 | | Explore Demo | Account |
@@ -82,15 +83,16 @@ flowchart LR
     B["Browser: HTML, CSS, JS"] -->|JSON, session cookie| S[Python server]
     S --> D[(SQLite or Postgres)]
     S -->|API key stays here| F[Featherless AI]
+    S -->|API key stays here| G[gnani.ai voice]
 ```
-The forecast and risk score are calculated in the browser. The server stores data, handles accounts and passes AI requests on.
+The forecast and risk score are calculated in the browser. The server stores data, handles accounts and passes AI and voice requests on. On Vercel the same server code runs as a function (`api/index.py`).
 
 ### Run it
 ```bash
 python backend/server.py                 # http://127.0.0.1:8080
 python backend/server.py --host 0.0.0.0  # also reachable from a phone on your network
 ```
-No packages are needed with SQLite. For AI features copy `backend/.env.example` to `backend/.env` and add a Featherless API key whose account has credit. AI and voice work for signed-in users and demo visitors. Voice input needs `localhost` or HTTPS.
+No packages are needed with SQLite. Copy `backend/.env.example` to `backend/.env`, then add `FEATHERLESS_API_KEY` (from an account with credit) for AI and `GNANI_API_KEY` for gnani.ai voice. AI and voice work for signed-in users and demo visitors. Voice input needs `localhost` or HTTPS.
 
 ### Settings
 | Variable | Purpose | Default |
@@ -158,13 +160,13 @@ The purchase check is calculated in code: **red** if money runs short, **yellow*
 
 ### Deploy on Render
 1. In Render choose **New → Blueprint** and pick this repository. `render.yaml` creates the web service and a Postgres database.
-2. Enter `FEATHERLESS_API_KEY` and `CONTACT_EMAIL` when asked.
+2. Enter `FEATHERLESS_API_KEY`, `GNANI_API_KEY` and `CONTACT_EMAIL` when asked.
 
 The free plan suits demos only: the service sleeps when idle and free Postgres databases expire.
 
 ### Deploy on Vercel
 1. Create a Postgres database (for example Neon, from Vercel's **Storage** tab) and use its pooled connection string.
-2. Import this repository and set `DATABASE_URL`, `FEATHERLESS_API_KEY` and `CONTACT_EMAIL`. `vercel.json` handles the rest.
+2. Import this repository and set `DATABASE_URL`, `FEATHERLESS_API_KEY`, `GNANI_API_KEY` and `CONTACT_EMAIL`. `vercel.json` handles the rest and runs the function in Singapore (`sin1`); change `regions` if your database is elsewhere.
 
 On Vercel, chat replies may arrive all at once instead of word by word, and the per-minute limits apply per instance. The daily AI caps and sign-in limits are stored in the database.
 
@@ -173,7 +175,7 @@ On Vercel, chat replies may arrive all at once instead of word by word, and the 
 python backend/backup.py                  # writes backups/cashflow-<time>.json
 python backend/backup.py --restore FILE   # loads into an empty database
 ```
-The file holds every user's records and password hashes, so keep it private. For the Render database, allow your IP in its access control and set `DATABASE_URL` to the external connection string.
+The file holds every user's records and password hashes, so keep it private. For a hosted database, set `DATABASE_URL` to a connection string reachable from your computer (Neon: the unpooled one; Render: the external one, after allowing your IP) and install `requirements.txt`.
 
 ### Project layout
 ```
@@ -193,6 +195,8 @@ main frontend/    the app
 landingpage/      public front page (motion.js holds its animations)
 public/           static root for Vercel
 graphify-out/     code map
+requirements.txt  Postgres driver (hosting only)
+vercel.json       Vercel settings
 render.yaml       deployment blueprint
 ```
 
@@ -230,4 +234,4 @@ Without AI, amounts that are typed or spoken are still read on the device and th
 Odia and any gnani.ai failure fall back to the browser's own speech engine.
 
 ### Graphify
-[Graphify](https://graphify.com) generated the code map of this project. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md).
+[Graphify](https://graphify.com) generated a code map of the core app. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md). It was built before the Vercel, gnani.ai and animation files were added.

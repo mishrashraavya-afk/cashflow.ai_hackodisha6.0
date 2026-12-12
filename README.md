@@ -1,44 +1,189 @@
 # CashFlow AI
 
-    python backend/server.py                 # http://127.0.0.1:8080
-    python backend/server.py --host 0.0.0.0  # also reachable from a phone on your network
+**Plan today. Prepare for tomorrow.** A cash-flow planner for farmers, shop owners, larger businesses and households, in English, Hindi and Odia.
 
-Python 3.9+, no dependencies for local use. Open `/main frontend/index.html` (or `/landingpage/index.html`) through that server.
+Built for HackOdisha 6.0.
 
-- Accounts and each user's workspace (profile, transactions, simulation events, language/theme) are stored in `backend/data/cashflow.db` (SQLite, git-ignored), or in Postgres when `DATABASE_URL` is set.
-- "Explore Demo" is a guest session and stores nothing.
-- The AI assistant uses [Featherless AI](https://featherless.ai) through the server's `/api/ai/*` proxy, so the API key never reaches the browser. Set `FEATHERLESS_API_KEY` (required) and optionally `FEATHERLESS_MODEL` (default `Qwen/Qwen2.5-7B-Instruct`) before starting the server.
-- Unsaved changes are kept in the browser and retried. Edits from two devices are merged record by record.
-- At sign-up each user gets a one-time recovery code for password reset (no email service needed). Password change and account deletion are under Settings.
-- Sign-in, sign-up and AI calls are rate limited (`AI_DAILY_PER_USER`, `AI_DAILY_TOTAL`).
+- [In plain words](#in-plain-words): what it does, no technical knowledge needed
+- [For developers](#for-developers): architecture, API, security, deployment
+- [Sponsor technology](#sponsor-technology)
 
-## Easy screen
-For people who read little. Farmers land on it after sign-in; others open it from the dashboard toolbar. "More" returns to the full dashboard.
+---
 
-- **Money came in / went out:** speak, type, or photograph a bill. Nothing is saved until the user presses Yes.
-- **Can I buy this?** Runs the cash-flow simulation and answers with a green, yellow or red face.
-- **Crop season:** the next six months at a glance, with expected harvest money.
-- English, Hindi and Odia. Voice input and read-aloud use the browser's speech engines, so support depends on the device (Chrome on Android is the one to try first).
+## In plain words
 
-## Featherless AI
-| Feature | Endpoint | Model (override with) |
+### The problem
+Many people earn money unevenly. A farmer is paid after harvest but spends on seed and fertiliser months earlier. A shop owner may make a profit over the year and still run out of cash in one bad week. A bank balance shows today. It does not show what is coming.
+
+### What CashFlow AI does
+You tell it how much money you have, what usually comes in and what usually goes out. It then looks ahead and answers questions such as:
+
+- **Will I run short, and when?**
+- **Can I buy this now?** The answer is a green, yellow or red face.
+- **What happens if a payment comes late, or I add a big expense?**
+
+### Who it is for
+| You are a | What changes for you |
+|---|---|
+| Farmer | Opens on a large-button screen with a crop-season view |
+| Small business owner | Categories and forecast periods suited to a shop |
+| Large business owner | Categories and forecast periods suited to a company |
+| Individual | Household money |
+
+### What you can do
+- **Record money in and out** by speaking, typing or photographing a bill. On the large-button screen, nothing is saved until you press Yes.
+- **See your dashboard:** balance, income, spending and charts.
+- **Try "what if" plans** over 30, 60, 90 or 180 days.
+- **Check your risk:** a score with the reasons behind it.
+- **Ask the assistant** about your own numbers.
+- **Listen** instead of reading, where your phone supports it.
+- **Download** reports and a copy of your records.
+- **Try it without signing up** with "Explore Demo". Nothing from the demo is stored.
+
+### Your data
+- Passwords are stored only as one-way hashes.
+- AI features send the needed information to Featherless AI, an outside service.
+- Records are not end-to-end encrypted: whoever runs the site can read them.
+- You can delete your account and records at any time.
+- The full policy is at `/privacy`.
+
+CashFlow AI gives educational estimates. It is not financial advice.
+
+---
+
+## For developers
+
+### Tech stack
+| Layer | Used |
+|---|---|
+| Frontend | HTML, CSS, plain JavaScript (no framework, no build step) |
+| Charts | Chart.js 4.4.7 from jsDelivr, pinned with an integrity hash |
+| Speech | Web Speech API (`SpeechRecognition`, `speechSynthesis`) |
+| Backend | Python 3.9+ standard library HTTP server |
+| Database | SQLite locally, PostgreSQL (`psycopg` 3) in production |
+| AI | Featherless AI, OpenAI-compatible API |
+| Hosting | Render (`render.yaml` blueprint) |
+
+### Architecture
+```mermaid
+flowchart LR
+    B["Browser: HTML, CSS, JS"] -->|JSON, session cookie| S[Python server]
+    S --> D[(SQLite or Postgres)]
+    S -->|API key stays here| F[Featherless AI]
+```
+The forecast and risk score are calculated in the browser. The server stores data, handles accounts and passes AI requests on.
+
+### Run it
+```bash
+python backend/server.py                 # http://127.0.0.1:8080
+python backend/server.py --host 0.0.0.0  # also reachable from a phone on your network
+```
+No packages are needed with SQLite. For AI features copy `backend/.env.example` to `backend/.env` and add a Featherless API key whose account has credit. AI features need a signed-in user. Voice input needs `localhost` or HTTPS.
+
+### Settings
+| Variable | Purpose | Default |
 |---|---|---|
-| Chat assistant | `/api/ai/chat` | `FEATHERLESS_MODEL` |
-| Spoken or typed entry to transaction | `/api/ai/entry` | `FEATHERLESS_MODEL` |
-| Bill photo to transaction | `/api/ai/receipt` | `FEATHERLESS_VISION_MODEL` (default `Qwen/Qwen2.5-VL-7B-Instruct`) |
-| Plain-language purchase explanation | `/api/ai/explain` | `FEATHERLESS_MODEL` |
+| `FEATHERLESS_API_KEY` | Required for AI | none |
+| `FEATHERLESS_MODEL` | Text model | `Qwen/Qwen2.5-7B-Instruct` |
+| `FEATHERLESS_VISION_MODEL` | Bill-photo model | `Qwen/Qwen2.5-VL-7B-Instruct` |
+| `DATABASE_URL` | Use Postgres instead of SQLite | empty |
+| `CONTACT_EMAIL` | Shown in the privacy policy | none |
+| `AI_DAILY_PER_USER` | AI calls per account per day | 60 |
+| `AI_DAILY_TOTAL` | AI calls for the whole site per day | 1000 |
 
-The key can go in `backend/.env` (see `backend/.env.example`). AI features need a signed-in account. Without AI, typed or spoken amounts are still read on the device, and the purchase answer is calculated in code.
+### How the forecast works
+A **discrete-event simulation**: monthly income and expenses, plus your planned events, are sorted by day and applied to the opening balance one at a time. When income and an expense fall on the same day, the expense goes first, so the estimate errs on the cautious side. The result gives the final balance, the lowest balance and the first day money runs short.
 
-## Deploy on Render
-1. Push this folder to a GitHub repository (`backend/.env` is git-ignored; keep it that way).
-2. In Render choose **New → Blueprint** and pick the repository. `render.yaml` creates the web service and a Postgres database.
-3. Enter `FEATHERLESS_API_KEY` and `CONTACT_EMAIL` when asked.
+The **risk score** (0 to 100) is an illustrative indicator, not a validated financial assessment:
 
-The free plan is for demos: the service sleeps when idle and free Postgres databases expire. Move both to paid plans before real users rely on it.
+| Part | Weight |
+|---|---|
+| Liquidity (months of expenses covered by cash) | 30% |
+| Expense-to-income ratio | 20% |
+| Monthly shortfall | 20% |
+| Simulated low point | 30% |
 
-## Backups
-`python backend/backup.py` writes every account and record to `backups/`. `--restore FILE` loads it into an empty database. For the Render database, allow your IP address in the database's access control, then run it with `DATABASE_URL` set to the external connection string.
+A predicted shortage raises the score to at least 75, and negative cash to at least 90.
 
-## Code map
-Built with [Graphify](https://graphify.com): open `graphify-out/graph.html`, or read `graphify-out/GRAPH_REPORT.md`.
+The purchase check is calculated in code: **red** if money runs short, **yellow** if the lowest balance falls below one month of expenses, otherwise **green**. AI only words the explanation.
+
+### Sync
+- Changes are saved as you work and kept in the browser until the server confirms them.
+- Each save carries a version number. If another device saved first, the server answers `409` and the browser merges the two sets of edits record by record.
+
+### API
+| Method and path | Purpose |
+|---|---|
+| `GET /api/health` | Health check |
+| `GET /api/me` | Current user and workspace |
+| `POST /api/register`, `/api/login`, `/api/logout` | Accounts |
+| `POST /api/reset` | New password using a recovery code |
+| `POST /api/password`, `/api/recovery-code` | Change password, issue a new code |
+| `POST /api/account/delete` | Delete the account and its records |
+| `PUT /api/workspace` | Save profile, transactions and planned events |
+| `GET /api/ai/status` | Whether AI is configured |
+| `POST /api/ai/chat` | Streaming assistant |
+| `POST /api/ai/entry`, `/api/ai/receipt` | Words or bill photo to a transaction |
+| `POST /api/ai/explain` | Plain-language purchase explanation |
+
+### Security
+- scrypt password hashing; HttpOnly, SameSite cookies (Secure over HTTPS); session tokens stored as hashes
+- One-time recovery codes for password reset, so no email service is needed
+- Rate limits on sign-in, sign-up, API calls and AI use
+- Origin check on writes, input validation, parameterised SQL
+- Content Security Policy, HSTS and frame blocking
+- Only the two frontend folders are served; path traversal is rejected
+- The AI key never reaches the browser
+
+### Deploy on Render
+1. In Render choose **New → Blueprint** and pick this repository. `render.yaml` creates the web service and a Postgres database.
+2. Enter `FEATHERLESS_API_KEY` and `CONTACT_EMAIL` when asked.
+
+The free plan suits demos only: the service sleeps when idle and free Postgres databases expire.
+
+### Backups
+```bash
+python backend/backup.py                  # writes backups/cashflow-<time>.json
+python backend/backup.py --restore FILE   # loads into an empty database
+```
+The file holds every user's records and password hashes, so keep it private. For the Render database, allow your IP in its access control and set `DATABASE_URL` to the external connection string.
+
+### Project layout
+```
+backend/          server.py (HTTP and API), db.py (storage), backup.py
+main frontend/    the app
+  script.js         core app, forecast, risk, reports, chat
+  simple.js         large-button screen
+  api.js            sign-in and sync
+  account.js        password reset and account settings
+  audio.js          read-aloud and voice input
+  personalize.js    per-profession layout
+  privacy.html      privacy policy
+landingpage/      public front page
+graphify-out/     code map
+render.yaml       deployment blueprint
+```
+
+### Known limits
+- Forecasts assume the same income and expenses each month, apart from the events you add.
+- Voice and Odia read-aloud depend on the device.
+- No automated test suite is included in the repository.
+
+---
+
+## Sponsor technology
+
+### Featherless AI
+[Featherless](https://featherless.ai) runs the open models behind every AI feature.
+
+| Feature | What the user sees | Model |
+|---|---|---|
+| Chat assistant | Answers about their own cash flow | Qwen2.5 7B Instruct |
+| Spoken or typed entry | "Bought seeds for 450" becomes a transaction | Qwen2.5 7B Instruct |
+| Bill photo | A photo becomes a transaction | Qwen2.5 VL 7B Instruct |
+| Purchase explanation | Two short sentences in the user's language | Qwen2.5 7B Instruct |
+
+Without AI, amounts that are typed or spoken are still read on the device and the purchase answer is still calculated.
+
+### Graphify
+[Graphify](https://graphify.com) generated the code map of this project. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md).

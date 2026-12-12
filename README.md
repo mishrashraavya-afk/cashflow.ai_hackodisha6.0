@@ -4,6 +4,8 @@
 
 Built for HackOdisha 6.0.
 
+**Live site:** https://cashflow-ai-hackodisha6-0.vercel.app. Choose **Explore Demo** to try everything without signing up.
+
 - [In plain words](#in-plain-words): what it does, no technical knowledge needed
 - [For developers](#for-developers): architecture, API, security, deployment
 - [Sponsor technology](#sponsor-technology)
@@ -36,13 +38,22 @@ You tell it how much money you have, what usually comes in and what usually goes
 - **Try "what if" plans** over 30, 60, 90 or 180 days.
 - **Check your risk:** a score with the reasons behind it.
 - **Ask the assistant** about your own numbers.
-- **Listen** instead of reading, where your phone supports it.
+- **Listen** instead of reading. Hindi and English voice is provided by gnani.ai; Odia uses your phone's own voice, where it has one.
 - **Download** reports and a copy of your records.
-- **Try it without signing up** with "Explore Demo". Nothing from the demo is stored.
+- **Use it in three languages:** English, Hindi and Odia.
+
+### Demo or account?
+| | Explore Demo | Account |
+|---|---|---|
+| Dashboard, forecasts, risk, reports | Yes | Yes |
+| Easy screen, voice and AI assistant | Yes | Yes |
+| Daily AI and voice allowance | Smaller | Larger |
+| Records saved and shared between devices | No, they are gone when you close the page | Yes |
+| Password, recovery code, account deletion | Not needed | Yes |
 
 ### Your data
 - Passwords are stored only as one-way hashes.
-- AI features send the needed information to Featherless AI, an outside service.
+- AI features send the needed information to Featherless AI, and Hindi and English voice goes to gnani.ai. Both are outside services.
 - Records are not end-to-end encrypted: whoever runs the site can read them.
 - You can delete your account and records at any time.
 - The full policy is at `/privacy`.
@@ -63,7 +74,7 @@ CashFlow AI gives educational estimates. It is not financial advice.
 | Backend | Python 3.9+ standard library HTTP server |
 | Database | SQLite locally, PostgreSQL (`psycopg` 3) in production |
 | AI | Featherless AI, OpenAI-compatible API |
-| Hosting | Render (`render.yaml`) or Vercel (`vercel.json`) |
+| Hosting | Vercel (live, with Neon Postgres) or Render |
 
 ### Architecture
 ```mermaid
@@ -79,7 +90,7 @@ The forecast and risk score are calculated in the browser. The server stores dat
 python backend/server.py                 # http://127.0.0.1:8080
 python backend/server.py --host 0.0.0.0  # also reachable from a phone on your network
 ```
-No packages are needed with SQLite. For AI features copy `backend/.env.example` to `backend/.env` and add a Featherless API key whose account has credit. AI features need a signed-in user. Voice input needs `localhost` or HTTPS.
+No packages are needed with SQLite. For AI features copy `backend/.env.example` to `backend/.env` and add a Featherless API key whose account has credit. AI and voice work for signed-in users and demo visitors. Voice input needs `localhost` or HTTPS.
 
 ### Settings
 | Variable | Purpose | Default |
@@ -93,7 +104,9 @@ No packages are needed with SQLite. For AI features copy `backend/.env.example` 
 | `DATABASE_URL` | Use Postgres instead of SQLite | empty |
 | `CONTACT_EMAIL` | Shown in the privacy policy | none |
 | `AI_DAILY_PER_USER` | AI calls per account per day | 60 |
-| `AI_DAILY_TOTAL` | AI calls for the whole site per day | 1000 |
+| `AI_DAILY_TOTAL` | AI calls by all accounts per day | 1000 |
+| `DEMO_AI_PER_VISITOR`, `DEMO_AI_TOTAL` | AI calls by demo visitors per day | 20, 200 |
+| `DEMO_VOICE_PER_VISITOR`, `DEMO_VOICE_TOTAL` | Voice calls by demo visitors per day | 40, 400 |
 
 ### How the forecast works
 A **discrete-event simulation**: monthly income and expenses, plus your planned events, are sorted by day and applied to the opening balance one at a time. When income and an expense fall on the same day, the expense goes first, so the estimate errs on the cautious side. The result gives the final balance, the lowest balance and the first day money runs short.
@@ -140,7 +153,8 @@ The purchase check is calculated in code: **red** if money runs short, **yellow*
 - Origin check on writes, input validation, parameterised SQL
 - Content Security Policy, HSTS and frame blocking
 - Only the two frontend folders are served; path traversal is rejected
-- The AI key never reaches the browser
+- AI and voice keys never reach the browser
+- Demo visitors have separate, smaller AI and voice caps, counted by hashed network address
 
 ### Deploy on Render
 1. In Render choose **New → Blueprint** and pick this repository. `render.yaml` creates the web service and a Postgres database.
@@ -170,17 +184,23 @@ main frontend/    the app
   simple.js         large-button screen
   api.js            sign-in and sync
   account.js        password reset and account settings
+  gnani.js          Hindi and English voice through gnani.ai
+  motion.js         GSAP animations
+  vendor/           GSAP and ScrollTrigger
   audio.js          read-aloud and voice input
   personalize.js    per-profession layout
   privacy.html      privacy policy
-landingpage/      public front page
+landingpage/      public front page (motion.js holds its animations)
+public/           static root for Vercel
 graphify-out/     code map
 render.yaml       deployment blueprint
 ```
 
 ### Known limits
 - Forecasts assume the same income and expenses each month, apart from the events you add.
-- Voice and Odia read-aloud depend on the device.
+- gnani.ai has no Odia, so Odia voice depends on the device.
+- Recordings are limited to about 28 seconds.
+- AI features stop working when the Featherless account has no credit; forecasts, risk and the purchase answer still work.
 - No automated test suite is included in the repository.
 
 ---
@@ -200,14 +220,14 @@ render.yaml       deployment blueprint
 Without AI, amounts that are typed or spoken are still read on the device and the purchase answer is still calculated.
 
 ### gnani.ai
-[gnani.ai](https://gnani.ai) Vachana APIs handle voice in Hindi and English for signed-in users.
+[gnani.ai](https://gnani.ai) Vachana APIs handle voice in Hindi and English, for accounts and demo visitors.
 
 | Feature | What the user sees | Model |
 |---|---|---|
 | Speech to text | Speaking an entry, a purchase or a question | Prisma v3.0 |
 | Text to speech | The Listen buttons and spoken replies | Timbre v3.0 |
 
-Odia, the demo mode and any gnani.ai failure fall back to the browser's own speech engine.
+Odia and any gnani.ai failure fall back to the browser's own speech engine.
 
 ### Graphify
 [Graphify](https://graphify.com) generated the code map of this project. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md).

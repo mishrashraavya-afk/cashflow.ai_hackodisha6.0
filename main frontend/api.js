@@ -62,6 +62,7 @@
     const msg = key => (MESSAGES[languageSelect.value] || MESSAGES.en)[key] || MESSAGES.en.generic;
 
     let user = null;          // { name, email } while signed in
+    let guest = false;        // in "Explore Demo"
     let restoring = false;
     let base = null;          // { version, data } last known to be on the server
     let saveTimer = null;
@@ -364,6 +365,7 @@
 
     function enter(response) {
         user = response.user;
+        guest = false;
         rejected = null;
         retryMs = 0;
         status(null);
@@ -480,7 +482,9 @@
 
     /* Capture phase: runs before script.js clears the in-memory state. */
     document.addEventListener("click", event => {
-        if (!event.target.closest("#logout-btn") || !user) return;
+        if (!event.target.closest("#logout-btn")) return;
+        guest = false;
+        if (!user) return;
 
         const pendingSave = save();  // takes its snapshot and local copy now
         user = null;
@@ -490,9 +494,10 @@
         pendingSave.then(() => api("POST", "/logout", {})).catch(() => {});
     }, true);
 
-    /* Explore Demo is a guest session: nothing is stored. */
+    /* Explore Demo is a guest session: every feature, but nothing is stored. */
     document.getElementById("demo-btn").addEventListener("click", () => {
         user = null;
+        guest = true;
         base = null;
         status(null);
         document.getElementById("dashboard-user").textContent = "Demo User";
@@ -510,6 +515,8 @@
         msg,
         enter,
         user: () => user,
+        /* Signed in or in the demo: AI and voice are available. */
+        session: () => (user ? user.email : guest ? "demo" : null),
         /* The account was deleted: forget it and return to the sign-in page. */
         forget() {
             if (user) clearPending(user.email);

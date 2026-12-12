@@ -208,13 +208,30 @@ VOICE_DAILY_PER_USER = limit("VOICE_DAILY_PER_USER", 150)
 VOICE_DAILY_TOTAL = limit("VOICE_DAILY_TOTAL", 2000)
 
 
+# "Explore Demo" visitors have no account. They are counted by network address under ids from
+# GUEST_IDS upwards, with their own smaller caps, so they cannot use up what accounts get.
+GUEST_IDS = 10 ** 15
+DEMO_AI_PER_VISITOR = limit("DEMO_AI_PER_VISITOR", 20)
+DEMO_AI_TOTAL = limit("DEMO_AI_TOTAL", 200)
+DEMO_VOICE_PER_VISITOR = limit("DEMO_VOICE_PER_VISITOR", 40)
+DEMO_VOICE_TOTAL = limit("DEMO_VOICE_TOTAL", 400)
+
+
 def use_voice_quota(user_id):
     # Counted in the same table under negative ids, so voice and AI caps stay separate.
-    use_quota(-user_id, voice_throttle, VOICE_DAILY_PER_USER, VOICE_DAILY_TOTAL, "user_id < 0")
+    if user_id >= GUEST_IDS:
+        caps = DEMO_VOICE_PER_VISITOR, DEMO_VOICE_TOTAL, f"user_id <= {-GUEST_IDS}"
+    else:
+        caps = VOICE_DAILY_PER_USER, VOICE_DAILY_TOTAL, f"user_id < 0 AND user_id > {-GUEST_IDS}"
+    use_quota(-user_id, voice_throttle, *caps)
 
 
 def use_ai_quota(user_id):
-    use_quota(user_id, ai_throttle, AI_DAILY_PER_USER, AI_DAILY_TOTAL, "user_id > 0")
+    if user_id >= GUEST_IDS:
+        caps = DEMO_AI_PER_VISITOR, DEMO_AI_TOTAL, f"user_id >= {GUEST_IDS}"
+    else:
+        caps = AI_DAILY_PER_USER, AI_DAILY_TOTAL, f"user_id > 0 AND user_id < {GUEST_IDS}"
+    use_quota(user_id, ai_throttle, *caps)
 
 
 def use_quota(user_id, throttle, per_user, everyone, group):
@@ -737,6 +754,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             raise ApiError(401, "not_signed_in")
         return user
 
+    def caller_id(self):
+        """Who to count an AI or voice call against: the account, or else the demo visitor."""
+        user = user_for_token(self.cookie_token())
+        if user:
+            return user["id"]
+        digest = hashlib.sha256(self.client_ip().encode()).hexdigest()
+        return GUEST_IDS + int(digest[:12], 16)
+
     # -- routing
     def do_GET(self):
         self.route("GET")
@@ -936,34 +961,33 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     # -- gnani.ai voice
     def voice_request(self):
-        user = self.current_user()
+        caller = self.caller_id()
         body = self.read_json()
         if body.get("language") not in GNANI_LANGUAGES:
             raise ApiError(400, "unsupported_language")
         if not os.environ.get("GNANI_API_KEY"):
             raise ApiError(503, "voice_not_configured")
-        return user, body
+        return caller, body
 
     def api_voice_status(self):
-        self.current_user()
         self.send_json(200, {"configured": bool(os.environ.get("GNANI_API_KEY")),
                              "languages": sorted(GNANI_LANGUAGES)})
 
     def api_voice_transcribe(self):
-        user, body = self.voice_request()
+        caller, body = self.voice_request()
         try:
             wav = base64.b64decode(body.get("audio") or "", validate=True)
         except (ValueError, TypeError):
             raise ApiError(400, "invalid_audio")
         if not 44 < len(wav) <= MAX_AUDIO or wav[:4] != b"RIFF" or wav[8:12] != b"WAVE":
             raise ApiError(400, "invalid_audio")
-        use_voice_quota(user["id"])
+        use_voice_quota(caller)
         self.send_json(200, {"text": gnani_transcribe(wav, body["language"])})
 
     def api_voice_speak(self):
-        user, body = self.voice_request()
+        caller, body = self.voice_request()
         words = text(body.get("text"), "text", MAX_SPEECH_CHARS)
-        use_voice_quota(user["id"])
+        use_voice_quota(caller)
         audio = gnani_speech(words, body["language"], bool(body.get("slow")))
         self.send_response(200)
         self.send_header("Content-Type", "audio/mpeg")
@@ -973,11 +997,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     # -- Featherless helpers for the easy screen
     def ai_request(self):
-        user = self.current_user()
+        caller = self.caller_id()
         body = self.read_json()
         if body.get("language") not in LANGUAGES:
             raise ApiError(400, "invalid_body")
-        use_ai_quota(user["id"])
+        use_ai_quota(caller)
         return body
 
     def api_ai_entry(self):
@@ -1026,12 +1050,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     # -- Featherless AI proxy (streams the SSE response through)
     def api_ai_status(self):
-        self.current_user()
         self.send_json(200, {"configured": bool(os.environ.get("FEATHERLESS_API_KEY")),
                              "model": FEATHERLESS_MODEL})
 
     def api_ai_chat(self):
-        user = self.current_user()
+        caller = self.caller_id()
         key = os.environ.get("FEATHERLESS_API_KEY")
         if not key:
             raise ApiError(503, "ai_not_configured")
@@ -1050,7 +1073,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if total > MAX_AI_CHARS:
             raise ApiError(413, "too_large")
 
-        use_ai_quota(user["id"])
+        use_ai_quota(caller)
         payload = json.dumps({
             "model": FEATHERLESS_MODEL,
             "messages": messages,

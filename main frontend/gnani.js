@@ -1,7 +1,6 @@
-/* CashFlow AI — gnani.ai voice (Hindi and English, signed-in users).
+/* CashFlow AI — gnani.ai voice (Hindi and English, accounts and demo).
    Loaded before audio.js and simple.js: it stands in for SpeechRecognition, so their mic buttons
-   work unchanged, and offers speak() for read-aloud. Anything gnani cannot do (Odia, demo mode,
-   no key) goes to the browser's own speech engine. */
+   work unchanged, and offers speak() for read-aloud. Anything gnani cannot do (Odia, no key) goes to the browser's own speech engine. */
 (function () {
     "use strict";
 
@@ -17,10 +16,10 @@
     let checkedFor = null;
 
     async function check() {
-        const user = window.CashflowAPI?.user();
-        if (!user) { languages = []; checkedFor = null; return; }
-        if (checkedFor === user.email) return;
-        checkedFor = user.email;
+        const session = window.CashflowAPI?.session();
+        if (!session) { languages = []; checkedFor = null; return; }
+        if (checkedFor === session) return;
+        checkedFor = session;
         try {
             const status = await window.CashflowAPI.api("GET", "/voice/status");
             languages = status.configured ? status.languages : [];
@@ -30,7 +29,7 @@
     }
     setInterval(check, 1500);
 
-    const ready = language => Boolean(window.CashflowAPI?.user()) && languages.includes(language);
+    const ready = language => Boolean(window.CashflowAPI?.session()) && languages.includes(language);
 
     /* ---------- Speech to text ---------- */
 

@@ -1,0 +1,506 @@
+/* =====================================================
+   CashFlow AI — visual refinement
+   Loaded last. Restyles only: no markup or wording changes.
+
+   Direction: a printed ledger rather than a SaaS template.
+   Paper and ink neutrals, one muted accent per profile, hairline rules
+   instead of boxes, small radii, serif titles, tabular figures.
+===================================================== */
+
+/* ---------- Tokens ---------- */
+
+:root {
+    --background: #FAF9F6;
+    --surface: #F2F0EA;
+    --card: #FFFFFF;
+    --primary: #1F4D3A;
+    --accent: #2F7A58;
+    --highlight: #E3EAD9;
+    --text: #1C1C19;
+    --secondary-text: #66635B;
+    --border: #E0DCD0;
+
+    --font-body: "IBM Plex Sans", "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Oriya", system-ui, sans-serif;
+    --font-title: "Newsreader", "Iowan Old Style", Georgia, "Nirmala UI", serif;
+    --radius: 8px;
+    --radius-sm: 6px;
+}
+
+[data-theme="dark"] {
+    --background: #131412;
+    --surface: #191B18;
+    --card: #1D1F1C;
+    --primary: #A9D3BA;
+    --accent: #6DB38E;
+    --highlight: #26332B;
+    --text: #ECEAE2;
+    --secondary-text: #A29F95;
+    --border: #2E302B;
+}
+
+/* Profession accents: neutral paper, only the ink colour changes. */
+
+html[data-profession][data-theme="light"] {
+    --background: #FAF9F6; --surface: #F2F0EA; --card: #FFFFFF;
+    --border: #E0DCD0; --secondary-text: #66635B;
+}
+
+html[data-profession][data-theme="dark"] {
+    --background: #131412; --surface: #191B18; --card: #1D1F1C;
+    --border: #2E302B; --secondary-text: #A29F95;
+}
+
+html[data-profession="farmer"][data-theme="light"]     { --primary: #4F5F17; --accent: #6B7F21; --highlight: #ECEFD6; }
+html[data-profession="farmer"][data-theme="dark"]      { --primary: #C4D38B; --accent: #9DB04A; --highlight: #2B3019; }
+html[data-profession="small"][data-theme="light"]      { --primary: #8F4218; --accent: #B2581F; --highlight: #F4E6D8; }
+html[data-profession="small"][data-theme="dark"]       { --primary: #E8B184; --accent: #D08848; --highlight: #34261A; }
+html[data-profession="large"][data-theme="light"]      { --primary: #243F73; --accent: #3A5FA3; --highlight: #E1E8F4; }
+html[data-profession="large"][data-theme="dark"]       { --primary: #A9BFE6; --accent: #6F93D1; --highlight: #1E2A40; }
+html[data-profession="individual"][data-theme="light"] { --primary: #55397F; --accent: #7352A6; --highlight: #EBE5F4; }
+html[data-profession="individual"][data-theme="dark"]  { --primary: #C9B8E8; --accent: #A084D1; --highlight: #2A2238; }
+
+/* ---------- Type ---------- */
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    background: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-weight: 600; }
+
+.splash-content h1,
+.login-showcase > h1,
+.register-showcase h1,
+.login-panel h2,
+.register-panel h2,
+.profession-header h1,
+.financial-header h1,
+.dashboard-welcome h1,
+.module-heading h1,
+.ai-welcome h2,
+.report-cover h2,
+.module-modal-header h2,
+.analytics-header h3,
+.analytics-card > h3,
+.settings-card h3 {
+    font-family: var(--font-title);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.splash-content h1,
+.login-showcase > h1,
+.register-showcase h1 { letter-spacing: -0.02em; }
+
+.dashboard-welcome h1,
+.module-heading h1 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; }
+
+.analytics-header h3 { font-size: 19px; }
+
+.login-showcase > h1 span,
+.register-showcase h1 span,
+.splash-content h1 span,
+.sidebar-brand h2 span,
+.login-showcase h2 span { color: var(--primary); }
+
+/* Figures: tabular, upright, in the text colour. */
+.summary-card h2,
+.preview-card h2,
+#forecast-total,
+#projected-balance,
+#net-cashflow-value,
+#dashboard-net,
+.simulation-result-card h2,
+.simulation-starting-cash h2,
+.risk-metric h2,
+.report-stat h2,
+.report-detail-row strong,
+.ai-context-item h3,
+#expense-value,
+#overall-risk-score,
+#health-score,
+.financial-illustration > h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--text);
+}
+
+.summary-card h2 { font-size: 30px; }
+
+.sidebar-label,
+.report-brand { letter-spacing: 0.08em; }
+
+/* ---------- Shape: small radii, hairlines, no shadows ---------- */
+
+.analytics-card,
+.summary-card,
+.preview-card,
+.financial-preview,
+#financial-form,
+.financial-illustration,
+.login-showcase,
+.register-showcase,
+.profession-card,
+.notification-panel,
+.module-modal-content,
+.simulation-result-card,
+.simulation-starting-cash,
+.simulation-risk-banner,
+.scenario-btn,
+.quick-action,
+.ai-suggestion,
+.settings-theme-option,
+.detected-risk-item,
+.risk-insight-item,
+.simulation-day,
+.feature-item,
+#financial-risk,
+.ai-chat-form {
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+
+.input-group input,
+.login-btn, .demo-btn,
+.module-primary-btn, .simulation-secondary-btn,
+.toolbar-btn, #theme-toggle, #language-select, #dashboard-language,
+#forecast-period, #simulator-view select, .settings-card select,
+.transaction-toolbar input, .transaction-toolbar select, #transaction-form select,
+.nav-item, .logout-btn,
+.settings-danger-btn,
+#ai-send-btn, #ai-stop-btn,
+.transaction-action-btn,
+.transaction-row-icon,
+.ai-message-avatar,
+.settings-theme-preview {
+    border-radius: var(--radius-sm);
+}
+
+.growth-badge, .growth-label, .live-indicator,
+.transaction-type-badge, .simulation-engine-badge, .ai-connection-status,
+.report-risk-track, #report-risk-fill {
+    border-radius: 4px;
+}
+
+.ai-message-content,
+.ai-message.user .ai-message-content { border-radius: var(--radius); }
+
+.ai-welcome-icon, .ai-avatar, .ai-model-icon { border-radius: var(--radius); }
+
+.logo-bar { border-radius: 2px; }
+
+/* Pills that were ornamental */
+.wave { display: none; }
+
+.module-modal { backdrop-filter: none; background: rgba(12, 12, 10, 0.55); }
+.module-modal-content { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); }
+.notification-panel { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+
+/* ---------- No lifting, no scaling ---------- */
+
+.login-btn:hover, .demo-btn:hover,
+.profession-card:hover,
+.nav-item:hover,
+#dashboard-language:hover, .toolbar-btn:hover, .toolbar-btn:active,
+.summary-card:hover, .summary-card:hover .summary-icon,
+.quick-action:hover,
+.module-primary-btn:hover,
+.scenario-btn:hover,
+.ai-suggestion:hover,
+.speak-btn:hover, .audio-icon-btn:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.analytics-card, .summary-card, .profession-card,
+.quick-action, .scenario-btn, .ai-suggestion, .nav-item {
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+/* ---------- Surfaces ---------- */
+
+.dashboard-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.analytics-card,
+.preview-card,
+.financial-preview,
+#financial-form,
+.notification-panel,
+.module-modal-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.login-showcase, .register-showcase {
+    background: var(--surface);
+    border: 0;
+}
+
+.financial-illustration { background: var(--card); }
+
+/* Inner tiles: outlined, not filled, so cards stop nesting boxes */
+.scenario-btn, .quick-action, .ai-suggestion,
+.simulation-result-card, .simulation-starting-cash,
+.detected-risk-item, .risk-insight-item, .feature-item, .settings-theme-option {
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.scenario-btn:hover, .quick-action:hover, .ai-suggestion:hover,
+.settings-theme-option:hover { border-color: var(--primary); background: var(--surface); }
+
+/* Icon tiles lose their coloured squares */
+.summary-icon, .analytics-icon, .quick-icon, .risk-metric-icon, .settings-icon,
+.notification-icon, .detected-risk-icon, .profession-icon, .transaction-row-icon,
+.ai-avatar, .ai-model-icon, .ai-welcome-icon {
+    background: transparent;
+    border: 0;
+    color: var(--primary);
+}
+
+.ai-avatar, .ai-model-icon, .ai-welcome-icon { border: 1px solid var(--border); }
+
+/* ---------- Controls ---------- */
+
+.login-btn,
+.module-primary-btn,
+#ai-send-btn {
+    background: var(--primary);
+    color: var(--background);
+    border: 1px solid var(--primary);
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.login-btn:hover:not(:disabled),
+.module-primary-btn:hover:not(:disabled),
+#ai-send-btn:hover:not(:disabled) { filter: brightness(1.08); }
+
+.login-btn:disabled, #profession-continue:disabled {
+    background: var(--surface);
+    color: var(--secondary-text);
+    border-color: var(--border);
+    opacity: 1;
+}
+
+.demo-btn,
+.simulation-secondary-btn,
+.toolbar-btn,
+#theme-toggle,
+#language-select, #dashboard-language, #forecast-period {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.demo-btn:hover, .simulation-secondary-btn:hover, .toolbar-btn:hover,
+#theme-toggle:hover, #language-select:hover, #dashboard-language:hover {
+    border-color: var(--primary);
+    background: var(--surface);
+}
+
+.input-group input, .input-group select, .input-group textarea,
+.transaction-toolbar input, .transaction-toolbar select,
+#transaction-form select, #simulator-view select, .settings-card select,
+#ai-chat-input {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.input-group input:focus,
+.transaction-toolbar input:focus, .transaction-toolbar select:focus,
+select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+    outline: none;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.speak-btn, .audio-icon-btn {
+    background: transparent;
+    border-color: transparent;
+    color: var(--secondary-text);
+}
+
+.speak-btn:hover, .audio-icon-btn:hover { color: var(--primary); border-color: var(--border); }
+
+/* ---------- Navigation ---------- */
+
+.nav-item {
+    background: transparent;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--secondary-text);
+    box-shadow: none;
+}
+
+.nav-item:hover { background: var(--card); color: var(--text); }
+
+.nav-item.active,
+.nav-item.active:hover {
+    background: var(--card);
+    color: var(--text);
+    border-left-color: var(--primary);
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.nav-item.active label,
+.nav-item.active span { color: var(--text); }
+.nav-item.active span { color: var(--primary); }
+
+.mobile-tab.active { background: var(--highlight); }
+
+.profile-avatar, .header-avatar {
+    background: var(--highlight);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+/* ---------- Dashboard summary: one ruled strip instead of four boxes ---------- */
+
+.financial-summary {
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-card,
+.summary-card.projected-card {
+    background: transparent;
+    color: var(--text);
+    border: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+}
+
+.summary-card:first-child { border-left: 0; }
+
+.summary-card.projected-card p,
+.summary-card.projected-card h2,
+.summary-card.projected-card .summary-description { color: inherit; }
+
+.summary-card.projected-card .summary-description,
+.summary-card .summary-description,
+.summary-card-header p { color: var(--secondary-text); }
+
+.summary-card.projected-card h2 { color: var(--text); }
+
+@media (min-width: 801px) {
+    .summary-card { padding: 22px 24px; }
+    .summary-card:first-child { padding-left: 0; }
+}
+
+@media (max-width: 800px) {
+    .financial-summary { gap: 0; }
+    .summary-card { border-left: 0; border-top: 1px solid var(--border); }
+    .summary-card:nth-child(-n+2) { border-top: 0; }
+    .summary-card:nth-child(odd) { border-right: 1px solid var(--border); }
+}
+
+/* ---------- Onboarding ---------- */
+
+.profession-card { background: var(--card); border: 1px solid var(--border); }
+
+.profession-card.selected {
+    border-color: var(--primary);
+    background: var(--highlight);
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.profession-card:hover { border-color: var(--primary); }
+
+.profession-card.selected::after { background-color: var(--primary); }
+
+.growth-label, .growth-badge, .live-indicator { color: var(--primary); background: transparent; }
+
+.growth-badge { border: 1px solid var(--border); padding: 2px 8px; }
+
+/* ---------- Charts (SVG previews) ---------- */
+
+.chart-area { fill: var(--accent); opacity: 0.1; }
+.chart-line { stroke: var(--primary); stroke-width: 2; }
+
+/* ---------- Report rows read as ledger lines ---------- */
+
+.report-detail-row { border-bottom: 1px solid var(--border); }
+
+/* ---------- Motion: keep what explains state, drop the rest ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Per-card icon tints come from more specific rules; flatten them. */
+.summary-card .summary-icon,
+.summary-card.projected-card .summary-icon,
+.analytics-header .analytics-icon,
+.quick-action .quick-icon,
+.risk-metric .risk-metric-icon,
+.settings-card-heading .settings-icon,
+.detected-risk-item .detected-risk-icon,
+.notification-item .notification-icon {
+    background: transparent !important;
+    color: var(--secondary-text);
+}
+
+.quick-action .quick-icon, .settings-card-heading .settings-icon { color: var(--primary); }
+
+/* ---------- Account dialogs and save status ---------- */
+
+#sync-status {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 10000;
+    width: max-content; max-width: calc(100vw - 32px); padding: 10px 14px;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px;
+    font-size: 14px;
+}
+.account-dialog {
+    width: min(400px, calc(100vw - 32px)); margin: auto; padding: 24px;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+}
+.account-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.account-dialog h3 { margin: 0 0 12px; }
+.account-dialog p { margin: 0 0 12px; font-size: 14px; }
+.account-dialog label { display: block; margin-bottom: 12px; font-size: 14px; }
+.account-dialog input {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px;
+    background: transparent; color: inherit; font-size: 16px;
+    border: 1px solid var(--border); border-radius: 6px;
+}
+.account-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.account-actions button, .account-button {
+    min-height: 44px; padding: 8px 16px; cursor: pointer;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+}
+.account-actions .account-primary { border-color: var(--accent); font-weight: 600; }
+.account-error { color: #D9534F; min-height: 1em; }
+.account-code {
+    display: block; padding: 14px; text-align: center; user-select: all;
+    font: 600 20px/1.4 ui-monospace, Consolas, monospace; letter-spacing: 1px;
+    border: 1px dashed var(--border); border-radius: 6px; overflow-wrap: anywhere;
+}
+.account-link {
+    display: block; margin: 10px auto 0; width: max-content; max-width: 100%;
+    background: none; border: 0; padding: 6px; cursor: pointer;
+    color: var(--secondary-text); font-size: 14px; text-decoration: underline;
+}
+.account-card-actions { display: flex; flex-direction: column; gap: 10px; }
+.account-card-actions[hidden] { display: none; }

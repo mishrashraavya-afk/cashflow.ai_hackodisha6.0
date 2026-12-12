@@ -1,0 +1,2476 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1F4D3A">
+    <title>CashFlow AI | Smart Financial Planning</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="enhance.css?v=3">
+    <link rel="stylesheet" href="refine.css?v=3">
+    <link rel="stylesheet" href="simple.css?v=1">
+</head>
+<body>
+
+<section id="splash-screen">
+    <div class="splash-content">
+        <div class="brand-logo">
+            <span class="logo-bar"></span>
+            <span class="logo-bar"></span>
+            <span class="logo-bar"></span>
+            <span class="logo-bar"></span>
+        </div>
+        <h1>CashFlow <span>AI</span></h1>
+        <p data-translate="tagline">Plan today. Prepare for tomorrow.</p>
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p class="loading-text" data-translate="loading">
+    Preparing your workspace...
+</p>
+    </div>
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+</section>
+
+<section id="login-page">
+    <div class="login-layout">
+        <div class="login-showcase">
+            <h2>CashFlow <span>AI</span></h2>
+
+            
+<h1>
+    <span data-translate="money" style="color:var(--text)">Your money.</span>
+    <br>
+    <span data-translate="future">Your future.</span>
+</h1>
+
+
+            <p>Make smarter financial decisions
+                with intelligent cash flow planning.</p>
+<div class="preview-card">
+   <p data-translate="projectedBalance">Projected cash balance</p>
+    <h2 id="preview-balance">₹85,400</h2>
+    <span class="growth-label">
+    ↗ 12.5% <span data-translate="growth">growth</span>
+</span>
+    <svg class="preview-chart" viewBox="0 0 300 100">
+        <path class="chart-area"
+            d="M0 85 L40 65 L80 75 L120 40
+               L160 55 L200 25 L240 35 L300 5
+               L300 100 L0 100 Z" />
+
+        <path class="chart-line"
+            d="M0 85 L40 65 L80 75 L120 40
+               L160 55 L200 25 L240 35 L300 5" />
+    </svg>
+
+
+    <div class="chart-labels">
+        <span data-translate="today">Today</span>
+        <span data-translate="nextDays">Next 30 days</span>
+    </div>
+
+<div class="expense-simulator">
+    <label for="expense-slider" data-translate="plannedPurchase">
+    Simulate a planned purchase
+</label>
+
+    <h3 id="expense-value">₹0</h3>
+
+    <input type="range" id="expense-slider"
+        min="0" max="100000" step="1000" value="0">
+
+    <div class="slider-labels">
+        <span>₹0</span>
+        <span>₹1,00,000</span>
+    </div>
+
+    <p id="risk-message">No additional expense.</p>
+</div>
+
+</div>
+        </div>
+
+        
+<div class="login-panel">
+
+<div class="login-toolbar">
+
+<select id="language-select" aria-label="Select language">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+</select>
+
+    <button type="button" id="theme-toggle"
+        aria-label="Switch colour theme">
+        ☀ Light mode
+    </button>
+</div>
+
+    <h2 data-translate="welcome">Welcome back</h2>
+    <p data-translate="subtitle">Sign in to your financial workspace.</p>
+
+    <form id="login-form">
+        <div class="input-group">
+            <label for="email" data-translate="email">Email address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email"data-placeholder="emailPlaceholder" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password" data-translate="password">Password</label>
+            
+<div class="password-wrapper">
+    <input type="password" id="password"
+        placeholder="Enter your password" data-placeholder="passwordPlaceholder" required>
+
+    <button type="button" id="toggle-password"
+        aria-label="Show password">
+        Show
+    </button>
+</div>
+
+        </div>
+
+        <button type="submit" class="login-btn" data-translate="signIn">
+            Sign in
+        </button>
+    </form>
+
+    <button type="button" class="demo-btn" id="demo-btn" data-translate="demo">
+        Explore Demo
+    </button>
+
+    <p class="register-text">
+    <span data-translate="newUser">New to CashFlow AI?</span>
+    <button type="button" id="register-btn"
+    data-translate="register">Create account</button>
+</p>
+</div>
+
+    </div>
+</section>
+<section id="register-page" hidden>
+    <div class="register-layout">
+
+        
+<div class="register-showcase">
+    <h2>CashFlow <span>AI</span></h2>
+
+    <h1>
+        <span data-translate="journeyTitle"
+        style="color: var(--text)">Start your financial</span>
+        <br>
+        <span data-translate="journeyHighlight">journey today.</span>
+    </h1>
+
+    <p data-translate="journeyDescription">
+        Plan your finances and understand your cash flow.
+    </p>
+
+<div class="financial-illustration">
+    <div class="illustration-header">
+        <span data-translate="financialGrowth">Financial growth</span>
+        <span class="growth-badge">↗ 24.8%</span>
+    </div>
+
+<div class="register-features">
+    <div class="feature-item">
+        <span>🔒</span>
+        <p data-translate="privacyFeature">Privacy-focused AI</p>
+    </div>
+
+    <div class="feature-item">
+        <span>📊</span>
+        <p data-translate="simulationFeature">Smart financial simulations</p>
+    </div>
+
+    <div class="feature-item">
+        <span>🌐</span>
+        <p data-translate="languageFeature">Regional language support</p>
+    </div>
+</div>
+
+
+    <h2>₹1,08,900</h2>
+
+    <svg viewBox="0 0 300 120" class="growth-chart">
+        <path class="chart-area"
+        d="M0 100 L50 80 L100 90 L150 50 L200 65 L250 25 L300 5 L300 120 L0 120 Z"/>
+
+        <path class="chart-line"
+        d="M0 100 L50 80 L100 90 L150 50 L200 65 L250 25 L300 5"/>
+    </svg>
+</div>
+
+</div>
+
+
+        <div class="register-panel">
+          <h2 data-translate="register">Create account</h2>
+           <p data-translate="registerSubtitle">
+    Start your journey with CashFlow AI.
+</p>
+
+
+<form id="register-form">
+
+    <div class="input-group">
+        <label for="register-name" data-translate="fullName">Full name</label>
+        <input type="text" id="register-name"
+        placeholder="Enter your name"
+        data-placeholder="namePlaceholder" required>
+    </div>
+
+    <div class="input-group">
+        <label for="register-email" data-translate="email">Email address</label>
+        <input type="email" id="register-email"
+        placeholder="Enter your email"
+        data-placeholder="emailPlaceholder" required>
+    </div>
+
+    <div class="input-group">
+        <label for="register-password" data-translate="password">Password</label>
+        <input type="password" id="register-password"
+        placeholder="Create a password"
+        data-placeholder="createPassword" required>
+    </div>
+
+    <div class="input-group">
+        <label for="confirm-password" data-translate="confirmPassword">Confirm password</label>
+        <input type="password" id="confirm-password"
+        placeholder="Confirm your password"
+        data-placeholder="confirmPlaceholder" required>
+    </div>
+
+    <p id="register-error" role="alert"></p>
+
+    <button type="submit" class="login-btn"
+    data-translate="continueBtn">Continue →</button>
+
+</form>
+<p class="register-text">
+    <span data-translate="existingAccount">
+        Already have an account?
+    </span>
+    <button type="button" id="back-to-login"
+        data-translate="signIn">Sign in</button>
+</p>
+
+        </div>
+
+    </div>
+</section>
+
+
+    
+<section id="profession-page" hidden>
+
+    <div class="profession-container">
+
+        
+            
+<div class="profession-header">
+    <h2>CashFlow <span>AI</span></h2>
+
+    <p data-translate="professionStep">Step 1 of 2</p>
+
+    <h1 data-translate="professionTitle">
+        Let's personalise your workspace.
+    </h1>
+
+    <p data-translate="professionSubtitle">
+        Select the profile that best describes you.
+    </p>
+</div>
+
+        <div class="profession-grid">
+
+            <button type="button" class="profession-card"
+                data-profession="farmer">
+                <span class="profession-icon">🌾</span>
+               
+<h3 data-translate="farmer">Farmer</h3>
+
+<p data-translate="farmerDesc">
+    Manage crop income, seasonal expenses
+    and agricultural finances.
+</p>
+
+                <span class="profession-arrow">→</span>
+            </button>
+
+            <button type="button" class="profession-card"
+                data-profession="small">
+                <span class="profession-icon">🏪</span>
+                
+<h3 data-translate="smallBusiness">
+    Small Business Owner
+</h3>
+
+<p data-translate="smallBusinessDesc">
+    Track sales, inventory and everyday
+    business expenses.
+</p>
+
+                <span class="profession-arrow">→</span>
+            </button>
+
+            <button type="button" class="profession-card"
+                data-profession="large">
+                <span class="profession-icon">🏢</span>
+                
+<h3 data-translate="largeBusiness">
+    Large Business Owner
+</h3>
+
+<p data-translate="largeBusinessDesc">
+    Manage operational costs, payroll
+    and financial forecasts.
+</p>
+
+                <span class="profession-arrow">→</span>
+            </button>
+
+            <button type="button" class="profession-card"
+                data-profession="individual">
+                <span class="profession-icon">👤</span>
+                
+<h3 data-translate="individual">Individual</h3>
+
+<p data-translate="individualDesc">
+    Plan your income, savings
+    and personal expenses.
+</p>
+
+                <span class="profession-arrow">→</span>
+            </button>
+
+        </div>
+
+        
+<div class="profession-footer">
+
+    <button type="button" id="profession-continue"
+        class="login-btn" data-translate="continueBtn" disabled>
+        Continue →
+    </button>
+
+    <p data-translate="professionFooter">
+        Your profile personalises your experience.
+    </p>
+
+</div>
+
+    </div>
+
+</section>
+
+<section id="financial-page" hidden>
+    <div class="financial-container">
+
+        
+<div class="financial-header">
+    <h2>CashFlow <span>AI</span></h2>
+
+    <p data-translate="financialStep">Step 2 of 2</p>
+
+    <h1 data-translate="financialTitle">
+        Set up your finances.
+    </h1>
+
+    <p data-translate="financialSubtitle">
+        Let's build your personalised financial workspace.
+    </p>
+</div>
+
+
+        <div class="financial-layout">
+<form id="financial-form">
+
+    
+<div class="input-group">
+    <label for="starting-balance" data-translate="startingCash">
+        Starting cash balance (₹)
+    </label>
+
+    <input type="number" id="starting-balance"
+        placeholder="e.g. 50000"
+        data-placeholder="cashPlaceholder"
+        min="0" step="0.01" required>
+
+    <p class="input-hint" data-translate="cashHint">
+        Your currently available cash.
+    </p>
+</div>
+
+
+
+<div class="input-group">
+    <label for="monthly-income" data-translate="monthlyIncome">
+        Expected monthly income (₹)
+    </label>
+
+    <input type="number" id="monthly-income"
+        placeholder="e.g. 35000"
+        data-placeholder="incomePlaceholder"
+        min="0" step="0.01" required>
+
+    <p class="input-hint" data-translate="incomeHint">
+        Your estimated monthly cash inflow.
+    </p>
+</div>
+
+
+<div class="input-group">
+    <label for="monthly-expenses" data-translate="monthlyExpenses">
+        Expected monthly expenses (₹)
+    </label>
+
+    <input type="number" id="monthly-expenses"
+        placeholder="e.g. 20000"
+        data-placeholder="expensePlaceholder"
+        min="0" step="0.01" required>
+
+    <p class="input-hint" data-translate="expenseHint">
+        Your estimated monthly cash outflow.
+    </p>
+</div>
+
+
+<div class="financial-actions">
+
+    <button type="button" id="financial-back"
+        class="demo-btn" data-translate="backBtn">
+        ← Back
+    </button>
+
+    <button type="submit" id="launch-dashboard"
+        class="login-btn" data-translate="launchDashboard">
+        Launch Dashboard →
+    </button>
+
+</div>
+
+</form>
+
+
+<div class="financial-preview">
+
+    <div class="preview-header">
+        <h3 data-translate="livePreview">
+            Live Financial Preview
+        </h3>
+
+        <span class="live-indicator" data-translate="liveStatus">
+            ● Live
+        </span>
+    </div>
+
+    <p data-translate="closingBalance">
+        Projected monthly closing balance
+    </p>
+
+    <h2 id="projected-balance">₹0</h2>
+
+    <div class="financial-chart">
+        <svg viewBox="0 0 300 120">
+            <path id="forecast-area"
+                d="M0 100 L300 100 L300 120 L0 120 Z"
+                class="chart-area"/>
+
+            <path id="forecast-line"
+                d="M0 100 L300 100"
+                class="chart-line"/>
+        </svg>
+
+        <div class="chart-labels">
+            <span data-translate="today">Today</span>
+            <span data-translate="nextDays">Next 30 days</span>
+        </div>
+    </div>
+
+    <div class="net-cashflow">
+        <p data-translate="netCashflow">
+            Monthly net cash flow
+        </p>
+
+        <h3 id="net-cashflow-value">₹0</h3>
+    </div>
+
+    <p id="financial-risk" data-translate="financialInitial">
+        Enter your financial details to begin.
+    </p>
+
+</div>
+
+
+
+
+    </div>
+</div>
+</section>
+
+<!-- Main Financial Dashboard -->
+<section id="dashboard-page" hidden>
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+
+<div class="sidebar-brand">
+    <div class="sidebar-logo">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <h2>CashFlow <span>AI</span></h2>
+</div>
+
+<p class="sidebar-label" data-translate="workspace">WORKSPACE</p>
+
+
+<nav class="sidebar-nav">
+
+    <button class="nav-item active" data-page="dashboard">
+        <span>▦</span>
+        <label data-translate="navDashboard">Dashboard</label>
+    </button>
+
+    <button class="nav-item" data-page="transactions">
+        <span>⇄</span>
+        <label data-translate="navTransactions">Transactions</label>
+    </button>
+
+    <button class="nav-item" data-page="simulator">
+        <span>◈</span>
+        <label data-translate="navSimulator">DES Simulator</label>
+    </button>
+
+    <button class="nav-item" data-page="risk">
+        <span>⚠</span>
+        <label data-translate="navRisk">Risk Analysis</label>
+    </button>
+
+    <button class="nav-item" data-page="assistant">
+        <span>✦</span>
+        <label data-translate="navAssistant">AI Assistant</label>
+    </button>
+
+    <button class="nav-item" data-page="reports">
+        <span>▤</span>
+        <label data-translate="navReports">Reports</label>
+    </button>
+
+    <button class="nav-item" data-page="settings">
+        <span>⚙</span>
+        <label data-translate="navSettings">Settings</label>
+    </button>
+
+</nav>
+
+
+<div class="sidebar-footer">
+    <div class="sidebar-profile">
+        <div class="profile-avatar">U</div>
+
+        <div class="profile-info">
+            <h4 id="dashboard-user">Demo User</h4>
+            <p id="dashboard-profession">Individual</p>
+        </div>
+    </div>
+
+    
+<button type="button" id="logout-btn" class="logout-btn">
+    <span>↪</span>
+    <label data-translate="navLogout">Logout</label>
+</button>
+
+</div>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+<!-- Dashboard Header -->
+<header class="dashboard-header">
+
+    <div class="dashboard-welcome">
+        <p id="dashboard-date">Today's date</p>
+
+       
+<h1 data-translate="dashboardTitle">
+    Financial Overview
+</h1>
+
+<p class="dashboard-subtitle"
+    data-translate="dashboardSubtitle">
+    Welcome to your personalised financial workspace.
+</p>
+
+    </div>
+
+    <div class="dashboard-toolbar">
+
+<select id="dashboard-language" aria-label="Select language">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+</select>
+
+<button type="button" id="dashboard-theme"
+    class="toolbar-btn" aria-label="Switch colour theme">
+    ☀ Light mode
+</button>
+
+<button type="button" id="notification-btn"
+    class="toolbar-btn notification-btn"
+    aria-label="Notifications">
+
+    <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+    </svg>
+
+    <span class="notification-dot" hidden></span>
+</button>
+
+<div class="header-profile">
+    <div class="header-avatar" id="header-avatar">
+        U
+    </div>
+</div>
+
+    </div>
+
+</header>
+
+
+<!-- Notification Panel -->
+
+<div id="notification-panel" class="notification-panel" hidden>
+
+    <div class="notification-header">
+        <h3 data-translate="notifications">Notifications</h3>
+
+        <button type="button" id="close-notifications"
+            aria-label="Close notifications">×</button>
+    </div>
+
+    <div id="notification-list" class="notification-list">
+    </div>
+
+</div>
+
+<!-- Financial Summary Cards -->
+<section class="financial-summary">
+
+    <!-- Available Cash Card -->
+    <div class="summary-card">
+        <div class="summary-card-header">
+            <p data-translate="availableCash">Available cash</p>
+            <span class="summary-icon">₹</span>
+        </div>
+
+        <h2 id="dashboard-cash">₹0</h2>
+
+        <p class="summary-description"
+           data-translate="availableCashDesc">
+            Current cash balance
+        </p>
+    </div>
+
+<!-- Monthly Income Card -->
+<div class="summary-card">
+    <div class="summary-card-header">
+        <p data-translate="monthlyIncomeCard">Monthly income</p>
+        <span class="summary-icon">↗</span>
+    </div>
+
+    <h2 id="dashboard-income">₹0</h2>
+
+    <p class="summary-description"
+       data-translate="monthlyIncomeDesc">
+        Expected cash inflow
+    </p>
+</div>
+
+<!-- Monthly Expenses Card -->
+<div class="summary-card">
+    <div class="summary-card-header">
+        <p data-translate="monthlyExpensesCard">Monthly expenses</p>
+        <span class="summary-icon">↘</span>
+    </div>
+
+    <h2 id="dashboard-expenses">₹0</h2>
+
+    <p class="summary-description"
+       data-translate="monthlyExpensesDesc">
+        Expected cash outflow
+    </p>
+</div>
+
+<!-- Projected Balance Card -->
+<div class="summary-card projected-card">
+    <div class="summary-card-header">
+        <p data-translate="projectedBalanceCard">Projected balance</p>
+        <span class="summary-icon">◈</span>
+    </div>
+
+    <h2 id="dashboard-projected">₹0</h2>
+
+    <p class="summary-description"
+       data-translate="projectedBalanceDesc">
+        Estimated closing balance
+    </p>
+</div>
+
+
+</section>
+
+<!-- Dashboard Analytics -->
+<section class="dashboard-analytics">
+
+    <!-- Cash Flow Forecast -->
+    <article class="analytics-card forecast-card">
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="forecastTitle">Cash Flow Forecast</h3>
+                <p data-translate="forecastSubtitle">
+                    Projected financial performance
+                </p>
+            </div>
+
+            <select id="forecast-period">
+                <option value="7">7 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="90">90 days</option>
+            </select>
+        </div>
+
+        <p class="forecast-label" data-translate="closingBalance">
+            Projected closing balance
+        </p>
+
+        <h2 id="forecast-total">₹0</h2>
+
+        <div class="forecast-chart-container">
+            <canvas id="cashflow-chart"></canvas>
+        </div>
+    </article>
+
+    <!-- Financial Health -->
+    <article class="analytics-card health-card">
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="healthTitle">Financial Health</h3>
+                <p data-translate="healthSubtitle">Cash flow assessment</p>
+            </div>
+            <span class="analytics-icon">♥</span>
+        </div>
+
+        <div class="health-ring" id="health-ring">
+            <div class="health-ring-inner">
+                <h2 id="health-score">0</h2>
+                <p data-translate="healthScore">Demo score</p>
+            </div>
+        </div>
+
+        <h3 id="health-status">--</h3>
+        <p id="health-description"></p>
+    </article>
+
+    <!-- Income vs Expenses -->
+    <article class="analytics-card comparison-card">
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="comparisonTitle">Income vs Expenses</h3>
+                <p data-translate="comparisonSubtitle">
+                    Monthly financial breakdown
+                </p>
+            </div>
+        </div>
+
+        <div class="comparison-chart-container">
+            <canvas id="comparison-chart"></canvas>
+        </div>
+
+        <div class="comparison-footer">
+            <p data-translate="netCashflow">Monthly net cash flow</p>
+            <h2 id="dashboard-net">₹0</h2>
+        </div>
+    </article>
+
+    <!-- Quick Actions -->
+    <article class="analytics-card quick-actions-card">
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="quickActions">Quick Actions</h3>
+                <p data-translate="quickSubtitle">Manage your finances</p>
+            </div>
+        </div>
+
+        <button class="quick-action" data-target="transactions">
+            <span class="quick-icon">⇄</span>
+            <div>
+                <h4 data-translate="navTransactions">Transactions</h4>
+                <p data-translate="transactionAction">
+                    Manage income and expenses
+                </p>
+            </div>
+            <span>→</span>
+        </button>
+
+        <button class="quick-action" data-target="simulator">
+            <span class="quick-icon">◈</span>
+            <div>
+                <h4 data-translate="navSimulator">DES Simulator</h4>
+                <p data-translate="simulationAction">
+                    Simulate future financial events
+                </p>
+            </div>
+            <span>→</span>
+        </button>
+
+        <button class="quick-action" data-target="risk">
+            <span class="quick-icon">⚠</span>
+            <div>
+                <h4 data-translate="navRisk">Risk Analysis</h4>
+                <p data-translate="riskAction">
+                    Identify potential cash shortages
+                </p>
+            </div>
+            <span>→</span>
+        </button>
+
+        <button class="quick-action" data-target="assistant">
+            <span class="quick-icon">✦</span>
+            <div>
+                <h4 data-translate="navAssistant">AI Assistant</h4>
+                <p data-translate="assistantAction">
+                    Understand your financial data
+                </p>
+            </div>
+            <span>→</span>
+        </button>
+    </article>
+
+</section>
+
+<footer class="dashboard-footer">
+    <p>CashFlow AI © 2026</p>
+    <p data-translate="forecastDisclaimer">
+        Forecasts are estimates, not guaranteed outcomes.
+    </p>
+</footer>
+
+<!-- =================================
+     TRANSACTION MANAGEMENT PAGE
+================================== -->
+
+<section id="transactions-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+        <div>
+            <h1 data-translate="navTransactions">Transactions</h1>
+            <p data-translate="transactionSubtitle">
+                Manage your income and expenses.
+            </p>
+        </div>
+
+        <button type="button" id="add-transaction-btn"
+                class="module-primary-btn"
+                data-translate="addTransaction">
+            + Add Transaction
+        </button>
+    </div>
+
+    <!-- Transaction Summary -->
+
+    <div class="transaction-summary">
+
+        <div class="summary-card">
+            <p data-translate="totalIncome">Recorded income</p>
+            <h2 id="transaction-income">₹0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p data-translate="totalExpenses">Recorded expenses</p>
+            <h2 id="transaction-expenses">₹0</h2>
+        </div>
+
+        <div class="summary-card projected-card">
+            <p data-translate="netCashflow">Net cash flow</p>
+            <h2 id="transaction-net">₹0</h2>
+        </div>
+
+    </div>
+
+    <!-- Transaction History -->
+
+    <article class="analytics-card transaction-history">
+
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="transactionHistory">
+                    Transaction History
+                </h3>
+                <p data-translate="transactionHistoryDesc">
+                    View and manage your financial records.
+                </p>
+            </div>
+        </div>
+
+        <div class="transaction-toolbar">
+
+            <input type="search"
+                   id="transaction-search"
+                   placeholder="Search transactions..."
+                   data-placeholder="searchTransactions">
+
+            <select id="transaction-filter">
+                <option value="all" data-translate="allTransactions">
+                    All transactions
+                </option>
+                <option value="income" data-translate="incomeType">
+                    Income
+                </option>
+                <option value="expense" data-translate="expenseType">
+                    Expense
+                </option>
+            </select>
+
+        </div>
+
+        <div class="transaction-table-wrapper">
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th data-translate="transactionName">Name</th>
+                        <th data-translate="transactionCategory">Category</th>
+                        <th data-translate="transactionDate">Date</th>
+                        <th data-translate="transactionType">Type</th>
+                        <th data-translate="transactionAmount">Amount</th>
+                        <th data-translate="transactionActions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transaction-list"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="transaction-empty" class="transaction-empty">
+            <span>⇄</span>
+            <h3 data-translate="noTransactions">No transactions yet</h3>
+            <p data-translate="noTransactionsDesc">
+                Add a transaction to start tracking your cash flow.
+            </p>
+        </div>
+
+    </article>
+
+</section>
+
+<!-- Add / Edit Transaction Modal -->
+
+<!-- ===================================
+     DES SIMULATOR
+==================================== -->
+
+<section id="simulator-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+        <div>
+            <h1 data-translate="navSimulator">DES Simulator</h1>
+            <p data-translate="simSubtitle">
+                Simulate tomorrow before making decisions today.
+            </p>
+        </div>
+
+        <span class="simulation-engine-badge">
+            ◈ DES Engine
+        </span>
+    </div>
+
+    <div class="simulation-layout">
+
+        <!-- Simulation Configuration -->
+
+        <article class="analytics-card">
+
+            <div class="analytics-header">
+                <div>
+                    <h3 data-translate="simSettings">
+                        Simulation Settings
+                    </h3>
+                    <p data-translate="simSettingsDesc">
+                        Configure your financial scenario.
+                    </p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label data-translate="simDuration">
+                    Simulation duration
+                </label>
+
+                <select id="simulation-duration">
+                    <option value="30">30 days</option>
+                    <option value="60">60 days</option>
+                    <option value="90" selected>90 days</option>
+                    <option value="180">180 days</option>
+                </select>
+            </div>
+
+            <div class="simulation-starting-cash">
+                <p data-translate="availableCash">Available cash</p>
+                <h2 id="simulation-starting-balance">₹0</h2>
+            </div>
+
+            <div class="simulation-event-heading">
+                <h3 data-translate="simAddEvent">Add Financial Event</h3>
+            </div>
+
+            <form id="simulation-event-form">
+
+                <div class="input-group">
+                    <label data-translate="simEventName">Event name</label>
+                    <input type="text"
+                           id="simulation-event-name"
+                           placeholder="e.g. Purchase equipment"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label data-translate="transactionType">Event type</label>
+
+                    <select id="simulation-event-type">
+                        <option value="income" data-translate="incomeType">
+                            Income
+                        </option>
+
+                        <option value="expense" data-translate="expenseType">
+                            Expense
+                        </option>
+                    </select>
+                </div>
+
+                <div class="simulation-input-row">
+
+                    <div class="input-group">
+                        <label data-translate="transactionAmount">Amount (₹)</label>
+
+                        <input type="number"
+                               id="simulation-event-amount"
+                               min="0.01"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-translate="simEventDay">Event day</label>
+
+                        <input type="number"
+                               id="simulation-event-day"
+                               min="1"
+                               max="180"
+                               value="10"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="simulation-secondary-btn"
+                        data-translate="simAddEvent">
+                    + Add Financial Event
+                </button>
+
+            </form>
+
+            <!-- Preset Scenarios -->
+
+            <h3 class="scenario-heading" data-translate="simPresets">
+                Quick Scenarios
+            </h3>
+
+            <div class="scenario-grid">
+
+                <button type="button"
+                        class="scenario-btn"
+                        data-scenario="equipment">
+                    <span>⚙</span>
+                    <strong data-translate="simEquipment">Equipment purchase</strong>
+                    <small>₹25,000 · Day 10</small>
+                </button>
+
+                <button type="button"
+                        class="scenario-btn"
+                        data-scenario="emergency">
+                    <span>⚠</span>
+                    <strong data-translate="simEmergency">Unexpected expense</strong>
+                    <small>₹15,000 · Day 15</small>
+                </button>
+
+                <button type="button"
+                        class="scenario-btn"
+                        data-scenario="income">
+                    <span>↗</span>
+                    <strong data-translate="simExtraIncome">Additional income</strong>
+                    <small>₹20,000 · Day 20</small>
+                </button>
+
+                <button type="button"
+                        class="scenario-btn"
+                        data-scenario="delay">
+                    <span>◷</span>
+                    <strong data-translate="simDelay">Delayed payment</strong>
+                    <small>₹10,000 · Day 30 → 45</small>
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- Simulation Results -->
+
+        <article class="analytics-card simulation-results">
+
+            <div class="analytics-header">
+                <div>
+                    <h3 data-translate="simResults">Simulation Results</h3>
+                    <p data-translate="simResultsDesc">
+                        Compare baseline and simulated cash flow.
+                    </p>
+                </div>
+            </div>
+
+            <div class="simulation-result-grid">
+
+                <div class="simulation-result-card">
+                    <p data-translate="simBaseline">Baseline balance</p>
+                    <h2 id="simulation-baseline">₹0</h2>
+                </div>
+
+                <div class="simulation-result-card">
+                    <p data-translate="simFinal">Simulated balance</p>
+                    <h2 id="simulation-final">₹0</h2>
+                </div>
+
+                <div class="simulation-result-card">
+                    <p data-translate="simMinimum">Minimum balance</p>
+                    <h2 id="simulation-minimum">₹0</h2>
+                </div>
+
+                <div class="simulation-result-card">
+                    <p data-translate="simImpact">Financial impact</p>
+                    <h2 id="simulation-impact">₹0</h2>
+                </div>
+
+            </div>
+
+            <div class="simulation-chart-container">
+                <canvas id="simulation-chart"></canvas>
+            </div>
+
+            <div id="simulation-risk-banner"
+                 class="simulation-risk-banner">
+
+                <span id="simulation-risk-icon">◈</span>
+
+                <div>
+                    <h4 id="simulation-risk-title">
+                        Ready to simulate
+                    </h4>
+
+                    <p id="simulation-risk-description">
+                        Add events and run your simulation.
+                    </p>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="run-simulation"
+                    class="module-primary-btn"
+                    data-translate="simRun">
+                ▶ Run Simulation
+            </button>
+
+        </article>
+
+    </div>
+
+    <!-- Event Timeline -->
+
+    <article class="analytics-card simulation-timeline">
+
+        <div class="analytics-header">
+
+            <div>
+                <h3 data-translate="simTimeline">Financial Event Timeline</h3>
+                <p data-translate="simTimelineDesc">
+                    Events are processed in chronological order.
+                </p>
+            </div>
+
+            <button type="button"
+                    id="clear-simulation-events"
+                    class="simulation-secondary-btn"
+                    data-translate="simClear">
+                Clear Events
+            </button>
+
+        </div>
+
+        <div id="simulation-event-list"></div>
+
+        <p id="simulation-empty"
+           class="simulation-empty"
+           data-translate="simEmpty">
+            No additional financial events.
+        </p>
+
+    </article>
+
+    <p class="simulation-disclaimer"
+       data-translate="simDisclaimer">
+        Simulations are hypothetical estimates based on your inputs.
+    </p>
+
+</section>
+
+<!-- ===================================
+     FINANCIAL RISK ANALYSIS
+==================================== -->
+
+<section id="risk-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+        <div>
+            <h1 data-translate="navRisk">Risk Analysis</h1>
+            <p data-translate="riskSubtitle">
+                Identify potential financial challenges.
+            </p>
+        </div>
+
+        <button type="button"
+                id="refresh-risk"
+                class="module-primary-btn"
+                data-translate="riskRefresh">
+            ↻ Refresh Analysis
+        </button>
+    </div>
+
+    <!-- Risk Overview -->
+
+    <div class="risk-overview">
+
+        <article class="analytics-card risk-score-card">
+
+            <h3 data-translate="riskOverall">Overall Risk</h3>
+
+            <div id="risk-meter" class="risk-meter">
+                <div class="risk-meter-inner">
+                    <h2 id="overall-risk-score">0</h2>
+                    <p data-translate="riskScoreLabel">Demo risk score</p>
+                </div>
+            </div>
+
+            <h3 id="overall-risk-status">--</h3>
+
+            <p id="overall-risk-description"></p>
+
+        </article>
+
+        <div class="risk-metrics">
+
+            <article class="analytics-card risk-metric">
+                <span class="risk-metric-icon">₹</span>
+                <p data-translate="riskReserve">Cash reserves</p>
+                <h2 id="risk-cash-reserve">₹0</h2>
+            </article>
+
+            <article class="analytics-card risk-metric">
+                <span class="risk-metric-icon">◷</span>
+                <p data-translate="riskRunway">Expense coverage (months)</p>
+                <h2 id="risk-runway">0</h2>
+            </article>
+
+            <article class="analytics-card risk-metric">
+                <span class="risk-metric-icon">↘</span>
+                <p data-translate="riskRatio">Expense-to-income ratio</p>
+                <h2 id="risk-expense-ratio">0%</h2>
+            </article>
+
+            <article class="analytics-card risk-metric">
+                <span class="risk-metric-icon">⚠</span>
+                <p data-translate="riskShortageDay">First shortage day</p>
+                <h2 id="risk-shortage-day">--</h2>
+            </article>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Chart and Detected Risks -->
+
+    <div class="risk-analysis-grid">
+
+        <article class="analytics-card">
+
+            <div class="analytics-header">
+                <div>
+                    <h3 data-translate="riskExposure">Risk Exposure</h3>
+                    <p data-translate="riskExposureDesc">
+                        Illustrative financial risk indicators
+                    </p>
+                </div>
+            </div>
+
+            <div class="risk-chart-container">
+                <canvas id="risk-chart"></canvas>
+            </div>
+
+        </article>
+
+        <article class="analytics-card">
+
+            <div class="analytics-header">
+                <div>
+                    <h3 data-translate="riskDetected">Detected Risks</h3>
+                    <p data-translate="riskDetectedDesc">
+                        Based on your financial profile and simulation
+                    </p>
+                </div>
+            </div>
+
+            <div id="detected-risk-list"></div>
+
+        </article>
+
+    </div>
+
+    <!-- Financial Insights -->
+
+    <article class="analytics-card risk-insights">
+
+        <div class="analytics-header">
+            <div>
+                <h3 data-translate="riskInsights">Financial Insights</h3>
+                <p data-translate="riskInsightsDesc">
+                    Understand the factors affecting your cash flow.
+                </p>
+            </div>
+        </div>
+
+        <div id="risk-insight-list"></div>
+
+        <button type="button"
+                id="risk-open-simulator"
+                class="module-primary-btn"
+                data-translate="riskTestScenario">
+            Test Another Scenario →
+        </button>
+
+    </article>
+
+    <p class="simulation-disclaimer"
+       data-translate="riskDisclaimer">
+        Risk indicators are illustrative estimates,
+        not professional financial assessments.
+    </p>
+
+</section>
+
+<!-- ===================================
+     CASHFLOW AI ASSISTANT
+==================================== -->
+
+<section id="assistant-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+        <div>
+            <h1 data-translate="navAssistant">AI Assistant</h1>
+            <p data-translate="aiSubtitle">
+                Understand your finances with intelligent assistance.
+            </p>
+        </div>
+
+        <div id="ai-connection-status" class="ai-connection-status">
+            <span id="ai-status-dot"></span>
+            <span id="ai-status-text">Checking connection...</span>
+        </div>
+    </div>
+
+    <div class="ai-workspace">
+
+        <!-- AI Chat Interface -->
+
+        <article class="analytics-card ai-chat-card">
+
+            <div class="ai-chat-header">
+
+                <div class="ai-avatar">✦</div>
+
+                <div class="ai-header-info">
+                    <h3>CashFlow AI</h3>
+                    <p data-translate="aiLocalModel">
+                        Powered by Featherless AI
+                    </p>
+                </div>
+
+                <button type="button"
+                        id="ai-clear-chat"
+                        class="simulation-secondary-btn"
+                        data-translate="aiNewChat">
+                    + New Chat
+                </button>
+
+            </div>
+
+            <div id="ai-messages"
+                 class="ai-messages"
+                 role="log"
+                 aria-live="polite">
+
+                <div class="ai-welcome" id="ai-welcome">
+
+                    <div class="ai-welcome-icon">✦</div>
+
+                    <h2 data-translate="aiWelcome">
+                        How can I help you today?
+                    </h2>
+
+                    <p data-translate="aiWelcomeDesc">
+                        Explore your cash flow, understand financial
+                        risks and compare future scenarios.
+                    </p>
+
+                    <div class="ai-suggestions">
+
+                        <button type="button"
+                                class="ai-suggestion"
+                                data-prompt="aiPrompt1">
+                            <span>◈</span>
+                            <strong data-translate="aiPrompt1">
+                                Analyse my cash flow
+                            </strong>
+                        </button>
+
+                        <button type="button"
+                                class="ai-suggestion"
+                                data-prompt="aiPrompt2">
+                            <span>⚠</span>
+                            <strong data-translate="aiPrompt2">
+                                Explain my financial risks
+                            </strong>
+                        </button>
+
+                        <button type="button"
+                                class="ai-suggestion"
+                                data-prompt="aiPrompt3">
+                            <span>▥</span>
+                            <strong data-translate="aiPrompt3">
+                                Explain my simulation results
+                            </strong>
+                        </button>
+
+                        <button type="button"
+                                class="ai-suggestion"
+                                data-prompt="aiPrompt4">
+                            <span>₹</span>
+                            <strong data-translate="aiPrompt4">
+                                Explain my monthly expenses
+                            </strong>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Chat Input -->
+
+            <form id="ai-chat-form" class="ai-chat-form">
+
+                <textarea id="ai-chat-input"
+                          rows="2"
+                          maxlength="2000"
+                          placeholder="Ask CashFlow AI anything..."
+                          data-placeholder="aiPlaceholder"
+                          required></textarea>
+
+                <button type="submit"
+                        id="ai-send-btn"
+                        aria-label="Send message">
+                    ↑
+                </button>
+<button type="button"
+        id="ai-stop-btn"
+        aria-label="Stop generating"
+        title="Stop generating"
+        hidden>
+    ■
+</button>
+            </form>
+
+            <p class="ai-chat-disclaimer"
+               data-translate="aiDisclaimer">
+                AI can make mistakes. Verify important financial information.
+            </p>
+
+        </article>
+
+        <!-- AI Financial Context -->
+
+        <aside class="ai-context-panel">
+
+            <article class="analytics-card">
+
+                <div class="analytics-header">
+                    <div>
+                        <h3 data-translate="aiContext">
+                            Financial Context
+                        </h3>
+
+                        <p data-translate="aiContextDesc">
+                            Information available to your assistant
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ai-context-item">
+                    <p data-translate="availableCash">Available cash</p>
+                    <h3 id="ai-context-cash">₹0</h3>
+                </div>
+
+                <div class="ai-context-item">
+                    <p data-translate="monthlyIncomeCard">Monthly income</p>
+                    <h3 id="ai-context-income">₹0</h3>
+                </div>
+
+                <div class="ai-context-item">
+                    <p data-translate="monthlyExpensesCard">Monthly expenses</p>
+                    <h3 id="ai-context-expenses">₹0</h3>
+                </div>
+
+                <div class="ai-context-item">
+                    <p data-translate="netCashflow">Monthly net cash flow</p>
+                    <h3 id="ai-context-net">₹0</h3>
+                </div>
+
+                <div class="ai-context-item">
+                    <p data-translate="riskOverall">Overall Risk</p>
+                    <h3 id="ai-context-risk">--</h3>
+                </div>
+
+            </article>
+
+            <!-- Model Information -->
+
+            <article class="analytics-card">
+
+                <h3 data-translate="aiModelInfo">AI Model</h3>
+
+                <div class="ai-model-details">
+
+                    <div class="ai-model-icon">✦</div>
+
+                    <div>
+                        <strong>Qwen2.5 7B</strong>
+                        <p>Featherless AI</p>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        id="ai-reconnect"
+                        class="simulation-secondary-btn"
+                        data-translate="aiReconnect">
+                    ↻ Check Connection
+                </button>
+
+            </article>
+
+            <article class="analytics-card ai-privacy-card">
+
+                <span>🔒</span>
+
+                <h3 data-translate="aiPrivacy">AI Processing</h3>
+
+                <p data-translate="aiPrivacyDesc">
+                    AI requests, with your financial summary, are sent to Featherless AI, an online service.
+                </p>
+
+            </article>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<!-- ===================================
+     FINANCIAL REPORTS
+==================================== -->
+
+<section id="reports-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+
+        <div>
+            <h1 data-translate="navReports">
+                Financial Reports
+            </h1>
+
+            <p data-translate="reportSubtitle">
+                Review and export your financial performance.
+            </p>
+        </div>
+
+        <div class="report-actions">
+
+            <button type="button"
+                    id="report-refresh"
+                    class="simulation-secondary-btn"
+                    data-translate="reportRefresh">
+                ↻ Refresh
+            </button>
+
+            <button type="button"
+                    id="report-csv"
+                    class="simulation-secondary-btn"
+                    data-translate="reportCSV">
+                ↓ Export CSV
+            </button>
+
+            <button type="button"
+                    id="report-print"
+                    class="module-primary-btn"
+                    data-translate="reportPDF">
+                ↓ Save PDF
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="financial-report">
+
+        <!-- Report Header -->
+
+        <article class="analytics-card report-cover">
+
+            <div>
+                <span class="report-brand">CASHFLOW AI</span>
+
+                <h2 data-translate="reportTitle">
+                    Financial Performance Report
+                </h2>
+
+                <p id="report-date">--</p>
+            </div>
+
+            <div class="report-cover-icon">▤</div>
+
+        </article>
+
+        <!-- Summary Cards -->
+
+        <div class="report-summary">
+
+            <article class="analytics-card report-stat">
+                <p data-translate="availableCash">
+                    Available Cash
+                </p>
+                <h2 id="report-cash">₹0</h2>
+            </article>
+
+            <article class="analytics-card report-stat">
+                <p data-translate="monthlyIncomeCard">
+                    Monthly Income
+                </p>
+                <h2 id="report-income">₹0</h2>
+            </article>
+
+            <article class="analytics-card report-stat">
+                <p data-translate="monthlyExpensesCard">
+                    Monthly Expenses
+                </p>
+                <h2 id="report-expenses">₹0</h2>
+            </article>
+
+            <article class="analytics-card report-stat">
+                <p data-translate="netCashflow">
+                    Net Cash Flow
+                </p>
+                <h2 id="report-net">₹0</h2>
+            </article>
+
+        </div>
+
+        <div class="report-grid">
+
+            <!-- Income and Expenses -->
+
+            <article class="analytics-card">
+
+                <h3 data-translate="reportBreakdown">
+                    Income & Expense Breakdown
+                </h3>
+
+                <div class="report-chart-container">
+                    <canvas id="report-chart"></canvas>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="reportExpenseRatio">
+                        Expense Ratio
+                    </span>
+                    <strong id="report-ratio">0%</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="reportSurplus">
+                        Monthly Surplus
+                    </span>
+                    <strong id="report-surplus">₹0</strong>
+                </div>
+
+            </article>
+
+            <!-- Simulation Report -->
+
+            <article class="analytics-card">
+
+                <h3 data-translate="reportSimulation">
+                    Simulation Performance
+                </h3>
+
+                <div class="report-detail-row">
+                    <span data-translate="simDuration">
+                        Simulation Duration
+                    </span>
+                    <strong id="report-duration">--</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="simBaseline">
+                        Baseline Balance
+                    </span>
+                    <strong id="report-baseline">₹0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="simFinal">
+                        Simulated Final Balance
+                    </span>
+                    <strong id="report-final">₹0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="simMinimum">
+                        Minimum Balance
+                    </span>
+                    <strong id="report-minimum">₹0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="simImpact">
+                        Scenario Impact
+                    </span>
+                    <strong id="report-impact">₹0</strong>
+                </div>
+
+            </article>
+
+            <!-- Risk Report -->
+
+            <article class="analytics-card">
+
+                <h3 data-translate="reportRisk">
+                    Financial Risk Summary
+                </h3>
+
+                <div class="report-risk-display">
+
+                    <h2 id="report-risk-score">0/100</h2>
+
+                    <p id="report-risk-level">--</p>
+
+                    <div class="report-risk-track">
+                        <div id="report-risk-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="riskShortageDay">
+                        First Cash Shortage
+                    </span>
+                    <strong id="report-shortage">--</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="riskRunway">
+                        Cash Reserve Coverage
+                    </span>
+                    <strong id="report-coverage">--</strong>
+                </div>
+
+            </article>
+
+            <!-- Transaction Summary -->
+
+            <article class="analytics-card">
+
+                <h3 data-translate="reportTransactions">
+                    Transaction Summary
+                </h3>
+
+                <div class="report-detail-row">
+                    <span data-translate="reportCount">
+                        Total Transactions
+                    </span>
+                    <strong id="report-count">0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="incomeType">
+                        Recorded Income
+                    </span>
+                    <strong id="report-recorded-income">₹0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="expenseType">
+                        Recorded Expenses
+                    </span>
+                    <strong id="report-recorded-expenses">₹0</strong>
+                </div>
+
+                <div class="report-detail-row">
+                    <span data-translate="netCashflow">
+                        Net Recorded Cash Flow
+                    </span>
+                    <strong id="report-recorded-net">₹0</strong>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- Detailed Transaction Report -->
+
+        <article class="analytics-card report-table-card">
+
+            <h3 data-translate="reportHistory">
+                Detailed Transaction History
+            </h3>
+
+            <div class="transaction-table-wrapper">
+
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th data-translate="reportDate">Date</th>
+                            <th data-translate="transactionName">Name</th>
+                            <th data-translate="transactionType">Type</th>
+                            <th data-translate="reportCategory">Category</th>
+                            <th data-translate="transactionAmount">Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="report-transaction-list"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="report-empty"
+               data-translate="reportEmpty"
+               hidden>
+                No transactions recorded.
+            </p>
+
+        </article>
+
+        <footer class="report-footer">
+
+            <p data-translate="reportDisclaimer">
+                Generated from user-entered data.
+                Simulations and risk scores are illustrative estimates,
+                not guaranteed financial outcomes.
+            </p>
+
+            <strong>CashFlow AI</strong>
+
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- ===================================
+     SETTINGS PAGE
+==================================== -->
+
+<section id="settings-view" class="workspace-view" hidden>
+
+    <div class="module-heading">
+
+        <div>
+            <h1 data-translate="navSettings">Settings</h1>
+
+            <p data-translate="settingsSubtitle">
+                Manage your profile and preferences.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="settings-grid">
+
+        <!-- Financial Profile -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+                <div class="settings-icon">₹</div>
+
+                <div>
+                    <h3 data-translate="settingsProfile">
+                        Financial Profile
+                    </h3>
+
+                    <p data-translate="settingsProfileDesc">
+                        Update your financial information.
+                    </p>
+                </div>
+            </div>
+
+            <form id="settings-financial-form">
+
+                <div class="input-group">
+
+                    <label data-translate="settingsOpening">
+                        Opening Cash Balance
+                    </label>
+
+                    <input type="number"
+                           id="settings-cash"
+                           min="0"
+                           max="1000000000000"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label data-translate="monthlyIncomeCard">
+                        Monthly Income
+                    </label>
+
+                    <input type="number"
+                           id="settings-income"
+                           min="0"
+                           max="1000000000000"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label data-translate="monthlyExpensesCard">
+                        Monthly Expenses
+                    </label>
+
+                    <input type="number"
+                           id="settings-expenses"
+                           min="0"
+                           max="1000000000000"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <p class="settings-note"
+                   data-translate="settingsOpeningNote">
+                    Recorded transactions are applied separately
+                    to your opening balance.
+                </p>
+
+                <button type="submit"
+                        class="module-primary-btn"
+                        data-translate="settingsSave">
+                    Save Changes
+                </button>
+
+                <p id="settings-save-status"
+                   role="status"></p>
+
+            </form>
+
+        </article>
+
+        <!-- Appearance -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+
+                <div class="settings-icon">◐</div>
+
+                <div>
+                    <h3 data-translate="settingsAppearance">
+                        Appearance
+                    </h3>
+
+                    <p data-translate="settingsAppearanceDesc">
+                        Personalize your experience.
+                    </p>
+                </div>
+
+            </div>
+
+            <label data-translate="settingsTheme">
+                Website Theme
+            </label>
+
+            <div class="settings-theme-options">
+
+                <button type="button"
+                        class="settings-theme-option"
+                        data-settings-theme="light">
+
+                    <div class="settings-theme-preview light-preview">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <strong data-translate="settingsLight">
+                        Light Mode
+                    </strong>
+
+                </button>
+
+                <button type="button"
+                        class="settings-theme-option"
+                        data-settings-theme="dark">
+
+                    <div class="settings-theme-preview dark-preview">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <strong data-translate="settingsDark">
+                        Dark Mode
+                    </strong>
+
+                </button>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="settings-language"
+                       data-translate="settingsLanguage">
+                    Preferred Language
+                </label>
+
+                <select id="settings-language">
+
+                    <option value="en">English</option>
+
+                    <option value="hi">हिन्दी</option>
+
+                    <option value="or">ଓଡ଼ିଆ</option>
+
+                </select>
+
+            </div>
+
+        </article>
+
+        <!-- AI Settings -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+
+                <div class="settings-icon">✦</div>
+
+                <div>
+                    <h3 data-translate="settingsAI">
+                        AI Configuration
+                    </h3>
+
+                    <p data-translate="settingsAIDesc">
+                        Manage your AI connection.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="settings-detail">
+
+                <span data-translate="aiModelInfo">AI Model</span>
+
+                <strong>Qwen2.5 7B</strong>
+
+            </div>
+
+            <div class="settings-detail">
+
+                <span data-translate="settingsProvider">
+                    AI Provider
+                </span>
+
+                <strong>Featherless AI</strong>
+
+            </div>
+
+            <div class="settings-detail">
+
+                <span data-translate="settingsEndpoint">
+                    API Endpoint
+                </span>
+
+                <strong>api.featherless.ai</strong>
+
+            </div>
+
+            <div class="settings-detail">
+
+                <span data-translate="settingsThinking">
+                    Thinking Mode
+                </span>
+
+                <strong data-translate="settingsDisabled">
+                    Disabled
+                </strong>
+
+            </div>
+
+            <div class="settings-detail">
+
+                <span data-translate="settingsStreaming">
+                    Streaming
+                </span>
+
+                <strong data-translate="settingsEnabled">
+                    Enabled
+                </strong>
+
+            </div>
+
+            <button type="button"
+                    id="settings-ai-check"
+                    class="simulation-secondary-btn"
+                    data-translate="aiReconnect">
+                Check Connection
+            </button>
+
+            <p id="settings-ai-status" role="status">--</p>
+
+        </article>
+
+        <!-- Data Management -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+
+                <div class="settings-icon">▤</div>
+
+                <div>
+                    <h3 data-translate="settingsData">
+                        Data Management
+                    </h3>
+
+                    <p data-translate="settingsDataDesc">
+                        Export and manage your financial data.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="settings-data-action">
+
+                <h4 data-translate="settingsBackup">
+                    Download Data Backup
+                </h4>
+
+                <p data-translate="settingsBackupDesc">
+                    Export your financial profile, transactions
+                    and simulation events as a JSON file.
+                </p>
+
+                <button type="button"
+                        id="settings-backup"
+                        class="simulation-secondary-btn"
+                        data-translate="settingsDownload">
+                    Download Backup
+                </button>
+
+            </div>
+
+            <div class="settings-data-action">
+
+                <h4 data-translate="settingsReset">
+                    Reset Financial Data
+                </h4>
+
+                <p data-translate="settingsResetDesc">
+                    Clear recorded transactions, simulation
+                    events and AI conversation history.
+                    Your opening financial profile is retained.
+                </p>
+
+                <button type="button"
+                        id="settings-reset"
+                        class="settings-danger-btn"
+                        data-translate="settingsReset">
+                    Reset Financial Data
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- Privacy -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+
+                <div class="settings-icon">🔒</div>
+
+                <div>
+                    <h3 data-translate="settingsPrivacy">
+                        Privacy & Security
+                    </h3>
+
+                    <p data-translate="settingsPrivacyDesc">
+                        Understand how your information is handled.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="settings-privacy-item">
+                <span>✓</span>
+                <p data-translate="settingsPrivacy1">
+                    AI requests are processed by Featherless AI, an online service.
+                </p>
+            </div>
+
+            <div class="settings-privacy-item">
+                <span>✓</span>
+                <p data-translate="settingsPrivacy2">
+                    Signed-in records are saved on the CashFlow AI server. Demo records are not saved.
+                </p>
+            </div>
+
+            <div class="settings-privacy-item">
+                <span>✓</span>
+                <p data-translate="settingsPrivacy3">
+                    Passwords are stored only in hashed form.
+                </p>
+            </div>
+
+            <p class="settings-note"
+               data-translate="settingsPrivacyNote">
+                Records are not end-to-end encrypted: whoever runs this site can read them.
+            </p>
+
+        </article>
+
+        <!-- About -->
+
+        <article class="analytics-card settings-card">
+
+            <div class="settings-card-heading">
+
+                <div class="settings-icon">i</div>
+
+                <div>
+                    <h3 data-translate="settingsAbout">
+                        About CashFlow AI
+                    </h3>
+
+                    <p>Version 1.0.0</p>
+                </div>
+
+            </div>
+
+            <div class="settings-detail">
+                <span>Frontend</span>
+                <strong>HTML · CSS · JavaScript</strong>
+            </div>
+
+            <div class="settings-detail">
+                <span>AI Engine</span>
+                <strong>Qwen2.5 7B</strong>
+            </div>
+
+            <div class="settings-detail">
+                <span>Simulation</span>
+                <strong>DES</strong>
+            </div>
+
+            <div class="settings-detail">
+                <span>Visualization</span>
+                <strong>Chart.js</strong>
+            </div>
+
+            <button type="button"
+                    id="settings-logout"
+                    class="settings-danger-btn"
+                    data-translate="settingsLogout">
+                Logout
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+<div id="transaction-modal" class="module-modal" hidden>
+
+    <div class="module-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="transaction-modal-title">
+
+        <div class="module-modal-header">
+            <h2 id="transaction-modal-title">Add Transaction</h2>
+
+            <button type="button"
+                    id="close-transaction-modal"
+                    aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="transaction-form">
+
+            <div class="input-group">
+                <label data-translate="transactionName">
+                    Transaction name
+                </label>
+
+                <input type="text"
+                       id="transaction-name"
+                       placeholder="e.g. Product sales"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label data-translate="transactionType">
+                    Transaction type
+                </label>
+
+                <select id="transaction-type" required>
+                    <option value="income" data-translate="incomeType">
+                        Income
+                    </option>
+                    <option value="expense" data-translate="expenseType">
+                        Expense
+                    </option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label data-translate="transactionCategory">
+                    Category
+                </label>
+
+                <select id="transaction-category" required>
+                    <option value="Sales" data-translate="catSales">Sales</option>
+                    <option value="Salary" data-translate="catSalary">Salary</option>
+                    <option value="Agriculture" data-translate="catAgriculture">Agriculture</option>
+                    <option value="Inventory" data-translate="catInventory">Inventory</option>
+                    <option value="Equipment" data-translate="catEquipment">Equipment</option>
+                    <option value="Utilities" data-translate="catUtilities">Utilities</option>
+                    <option value="Transport" data-translate="catTransport">Transport</option>
+                    <option value="Rent" data-translate="catRent">Rent</option>
+                    <option value="Other" data-translate="catOther">Other</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label data-translate="transactionAmount">
+                    Amount (₹)
+                </label>
+
+                <input type="number"
+                       id="transaction-amount"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label data-translate="transactionDate">Date</label>
+
+                <input type="date"
+                       id="transaction-date"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="module-primary-btn"
+                    data-translate="saveTransaction">
+                Save Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+        </main>
+
+    </div>
+
+</section>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+<script src="script.js?v=3"></script>
+<script src="icons.js?v=3"></script>
+<script src="personalize.js?v=3"></script>
+<script src="audio.js?v=3"></script>
+<script src="api.js?v=3"></script>
+<script src="account.js?v=1"></script>
+<script src="simple.js?v=1"></script>
+
+</body>
+</html>

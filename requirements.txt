@@ -1,0 +1,2 @@
+# Only needed with Postgres (DATABASE_URL). Local SQLite use needs nothing.
+psycopg[binary]>=3.2,<4

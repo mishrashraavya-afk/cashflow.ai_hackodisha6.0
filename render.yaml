@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cashflow-ai
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cashflow-db
+          property: connectionString
+      - key: FEATHERLESS_API_KEY
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: AI_DAILY_PER_USER
+        value: "60"
+      - key: AI_DAILY_TOTAL
+        value: "1000"
+
+databases:
+  - name: cashflow-db
+    plan: free
+    region: singapore
+    ipAllowList: []  # reachable only from your Render services

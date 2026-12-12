@@ -1,0 +1,95 @@
+/* CashFlow AI — easy screen */
+.easy, .easy-sheet {
+    position: fixed; inset: 0; z-index: 3000; overflow-y: auto;
+    font-family: var(--font-body); color: var(--text);
+}
+.easy {
+    background: var(--background);
+    display: flex; flex-direction: column; gap: 16px;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, calc(50% - 360px)) 32px;
+}
+.easy-sheet { z-index: 3100; background: rgba(0, 0, 0, .55); display: flex; padding: 12px; }
+.easy[hidden], .easy-sheet[hidden] { display: none; }
+body.easy-open { overflow: hidden; }
+
+.easy svg, .easy-sheet svg, .easy-opener svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.easy-opener { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 10px; white-space: nowrap; }
+.easy-opener svg { width: 20px; height: 20px; }
+
+.easy button, .easy-sheet button { font: inherit; color: inherit; cursor: pointer; }
+.easy button:focus-visible, .easy-sheet button:focus-visible,
+.easy-sheet input:focus-visible, .easy-sheet select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.easy-small {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; min-width: 48px; padding: 8px 14px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.easy-small svg { width: 24px; height: 24px; }
+.easy-small[aria-pressed="true"] { background: var(--highlight); border-color: var(--accent); }
+
+.easy-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.easy-languages { display: flex; gap: 6px; }
+
+.easy-status-card {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px;
+    background: var(--card); border: 3px solid var(--tone); border-radius: 14px;
+}
+.easy-status-card strong { display: block; font-size: 2.1rem; font-variant-numeric: tabular-nums; }
+.easy-status-card p { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.easy-status-card > .easy-small { margin-left: auto; }
+
+.green { --tone: #2e8b57; }
+.yellow { --tone: #c98a00; }
+.red { --tone: #cf3b30; }
+.easy-face { color: var(--tone); line-height: 0; }
+.easy-face svg { width: 76px; height: 76px; }
+
+.easy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.easy-big {
+    display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 100px; padding: 16px; text-align: center; font-size: 1.15rem; font-weight: 600;
+    background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+}
+.easy-grid .easy-big { min-height: 160px; }
+.easy-big svg { width: 56px; height: 56px; }
+.easy-big.in, .easy-big.yes { border-color: #2e8b57; }
+.easy-big.in svg { color: #2e8b57; }
+.easy-big.out, .easy-big.no { border-color: #cf3b30; }
+.easy-big.out svg { color: #cf3b30; }
+.easy-big.listening { background: var(--highlight); border-color: #cf3b30; }
+
+.easy-panel {
+    display: flex; flex-direction: column; gap: 14px; width: min(100%, 520px); margin: auto; padding: 18px;
+    background: var(--background); border: 1px solid var(--border); border-radius: 14px;
+}
+.easy-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.easy-head h2, .easy-panel h3 { margin: 0; }
+.easy-status { margin: 0; font-size: 1.1rem; text-align: center; }
+.easy-why { margin: 0; text-align: center; line-height: 1.6; }
+.easy-verdict { margin: 0; text-align: center; font-size: 1.5rem; font-weight: 600; }
+.easy-panel .easy-face { align-self: center; }
+.easy-choices { display: flex; gap: 12px; }
+.easy-type { display: flex; gap: 8px; }
+.easy-panel input, .easy-panel select {
+    width: 100%; min-height: 48px; padding: 10px 12px; font: inherit;
+    color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.easy-field { display: flex; flex-direction: column; gap: 4px; }
+.easy-panel .easy-amount { font-size: 2rem; font-weight: 600; }
+
+.easy-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.easy-month {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px;
+    background: var(--card); border: 2px solid var(--tone); border-radius: var(--radius);
+}
+.easy-month svg { width: 32px; height: 32px; color: var(--tone); }
+.easy-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.easy-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+@media (max-width: 380px) {
+    .easy-grid .easy-big { min-height: 132px; font-size: 1rem; }
+    .easy-status-card strong { font-size: 1.7rem; }
+}

@@ -1,0 +1,9 @@
+backend/data/
+__pycache__/
+backend/.env
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/manifest.json
+backups/
+.claude/
+*.db

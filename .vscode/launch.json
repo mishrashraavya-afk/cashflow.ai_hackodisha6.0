@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Landing page",
+            "url": "http://localhost:8080/landingpage/index.html",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "serve"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Dashboard app",
+            "url": "http://localhost:8080/main%20frontend/index.html",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "serve"
+        }
+    ]
+}

@@ -7,12 +7,14 @@ Standard library only for local use (Postgres needs psycopg, see requirements.tx
   * rate limits on sign-in, sign-up and AI calls
   * a per-user workspace (profile, transactions, simulation events, prefs) in SQLite, or Postgres when DATABASE_URL is set
   * a narrow proxy to Featherless AI (OpenAI-compatible) so the API key stays server-side
+  * Hindi and English speech-to-text and text-to-speech through gnani.ai (Vachana)
 
 Run:  python backend/server.py            (127.0.0.1:8080)
       python backend/server.py --host 0.0.0.0 --port 8080   (reachable from a phone on the LAN)
 """
 
 import argparse
+import base64
 import hashlib
 import hmac
 import html
@@ -61,6 +63,16 @@ LANGUAGE_NAMES = {"en": "English", "hi": "Hindi", "or": "Odia"}
 IMAGE_RE = re.compile(r"^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$")
 MAX_AI_MESSAGES = 12
 MAX_AI_CHARS = 12000
+
+GNANI_HOST = "api.vachana.ai"
+GNANI_STT_PATH = "/stt/v3"
+GNANI_TTS_PATH = "/api/v1/tts/inference"
+GNANI_STT_MODEL = "prisma-v3.0"
+GNANI_TTS_MODEL = "timbre-v3.0"
+GNANI_VOICE = os.environ.get("GNANI_VOICE", "Shivani")
+GNANI_LANGUAGES = {"en": "en-IN", "hi": "hi-IN"}  # gnani has no Odia
+MAX_AUDIO = 1_000_000  # 30 seconds of 16 kHz mono WAV is about 960 kB
+MAX_SPEECH_CHARS = 1000
 
 SESSION_DAYS = 30
 COOKIE = "cf_session"
@@ -191,9 +203,23 @@ AI_DAILY_PER_USER = limit("AI_DAILY_PER_USER", 60)
 AI_DAILY_TOTAL = limit("AI_DAILY_TOTAL", 1000)
 
 
+voice_throttle = Throttle(limit=30, window=60)
+VOICE_DAILY_PER_USER = limit("VOICE_DAILY_PER_USER", 150)
+VOICE_DAILY_TOTAL = limit("VOICE_DAILY_TOTAL", 2000)
+
+
+def use_voice_quota(user_id):
+    # Counted in the same table under negative ids, so voice and AI caps stay separate.
+    use_quota(-user_id, voice_throttle, VOICE_DAILY_PER_USER, VOICE_DAILY_TOTAL, "user_id < 0")
+
+
 def use_ai_quota(user_id):
-    """Count one AI call against the minute and day limits, or refuse it."""
-    if not ai_throttle.take(user_id):
+    use_quota(user_id, ai_throttle, AI_DAILY_PER_USER, AI_DAILY_TOTAL, "user_id > 0")
+
+
+def use_quota(user_id, throttle, per_user, everyone, group):
+    """Count one call against the minute and day limits, or refuse it."""
+    if not throttle.take(user_id):
         raise ApiError(429, "ai_limit")
     today = datetime.now(timezone.utc).date().isoformat()
     with db.connect() as conn:
@@ -202,8 +228,8 @@ def use_ai_quota(user_id):
             "ON CONFLICT(day, user_id) DO UPDATE SET count = ai_usage.count + 1 RETURNING count",
             (today, user_id),
         ).fetchone()["count"]
-        total = conn.execute("SELECT SUM(count) AS n FROM ai_usage WHERE day = ?", (today,)).fetchone()["n"]
-        if mine > AI_DAILY_PER_USER or total > AI_DAILY_TOTAL:
+        total = conn.execute(f"SELECT SUM(count) AS n FROM ai_usage WHERE day = ? AND {group}", (today,)).fetchone()["n"]
+        if mine > per_user or total > everyone:
             raise ApiError(429, "ai_limit")  # raising rolls the count back
 
 
@@ -517,6 +543,53 @@ def featherless_complete(model, messages, max_tokens=200):
         conn.close()
 
 
+# ------------------------------------------------------------- gnani.ai voice
+
+def gnani_request(path, body, content_type):
+    key = os.environ.get("GNANI_API_KEY")
+    if not key:
+        raise ApiError(503, "voice_not_configured")
+
+    conn = http.client.HTTPSConnection(GNANI_HOST, timeout=45)
+    try:
+        conn.request("POST", path, body=body, headers={"Content-Type": content_type, "X-API-Key-ID": key})
+        resp = conn.getresponse()
+        raw = resp.read()
+    except (OSError, http.client.HTTPException):
+        raise ApiError(502, "voice_unavailable")
+    finally:
+        conn.close()
+    if resp.status != 200:
+        print(f"gnani HTTP {resp.status}: {raw[:300]!r}", file=sys.stderr, flush=True)
+        raise ApiError(429 if resp.status == 429 else 502, "voice_unavailable")
+    return raw
+
+
+def gnani_transcribe(wav, language):
+    boundary = "cashflow" + secrets.token_hex(16)
+    body = b""
+    for name, value in (("language_code", GNANI_LANGUAGES[language]), ("model", GNANI_STT_MODEL)):
+        body += (f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n').encode()
+    body += (f'--{boundary}\r\nContent-Disposition: form-data; name="audio_file"; filename="speech.wav"\r\n'
+             "Content-Type: audio/wav\r\n\r\n").encode() + wav + f"\r\n--{boundary}--\r\n".encode()
+    raw = gnani_request(GNANI_STT_PATH, body, "multipart/form-data; boundary=" + boundary)
+    try:
+        return str(json.loads(raw)["transcript"]).strip()[:500]
+    except (ValueError, KeyError, TypeError):
+        raise ApiError(502, "voice_unavailable")
+
+
+def gnani_speech(words, language, slow):
+    return gnani_request(GNANI_TTS_PATH, json.dumps({
+        "text": words,
+        "model": GNANI_TTS_MODEL,
+        "voice": GNANI_VOICE,
+        "language": GNANI_LANGUAGES[language],
+        "speed": 0.8 if slow else 1.0,
+        "audio_config": {"sample_rate": 24000, "container": "mp3", "num_channels": 1, "bitrate": "64k"},
+    }).encode(), "application/json")
+
+
 def parse_entry(reply):
     """Pull the first JSON object out of a model reply and keep only trustworthy fields."""
     match = re.search(r"\{.*?\}", reply, re.S)
@@ -564,7 +637,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     CSP = ("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; "
            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
            "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; "
-           "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+           "connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; "
            "frame-ancestors 'none'")
 
     def is_https(self):
@@ -711,6 +784,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 ("POST", "/api/password"): self.api_change_password,
                 ("POST", "/api/recovery-code"): self.api_recovery_code,
                 ("POST", "/api/account/delete"): self.api_delete_account,
+                ("GET", "/api/voice/status"): self.api_voice_status,
+                ("POST", "/api/voice/transcribe"): self.api_voice_transcribe,
+                ("POST", "/api/voice/speak"): self.api_voice_speak,
                 ("GET", "/api/ai/status"): self.api_ai_status,
                 ("POST", "/api/ai/chat"): self.api_ai_chat,
                 ("POST", "/api/ai/entry"): self.api_ai_entry,
@@ -857,6 +933,43 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if version is None:
             return self.send_json(409, {"error": "conflict", "workspace": load_workspace(user["id"])})
         self.send_json(200, {"ok": True, "version": version})
+
+    # -- gnani.ai voice
+    def voice_request(self):
+        user = self.current_user()
+        body = self.read_json()
+        if body.get("language") not in GNANI_LANGUAGES:
+            raise ApiError(400, "unsupported_language")
+        if not os.environ.get("GNANI_API_KEY"):
+            raise ApiError(503, "voice_not_configured")
+        return user, body
+
+    def api_voice_status(self):
+        self.current_user()
+        self.send_json(200, {"configured": bool(os.environ.get("GNANI_API_KEY")),
+                             "languages": sorted(GNANI_LANGUAGES)})
+
+    def api_voice_transcribe(self):
+        user, body = self.voice_request()
+        try:
+            wav = base64.b64decode(body.get("audio") or "", validate=True)
+        except (ValueError, TypeError):
+            raise ApiError(400, "invalid_audio")
+        if not 44 < len(wav) <= MAX_AUDIO or wav[:4] != b"RIFF" or wav[8:12] != b"WAVE":
+            raise ApiError(400, "invalid_audio")
+        use_voice_quota(user["id"])
+        self.send_json(200, {"text": gnani_transcribe(wav, body["language"])})
+
+    def api_voice_speak(self):
+        user, body = self.voice_request()
+        words = text(body.get("text"), "text", MAX_SPEECH_CHARS)
+        use_voice_quota(user["id"])
+        audio = gnani_speech(words, body["language"], bool(body.get("slow")))
+        self.send_response(200)
+        self.send_header("Content-Type", "audio/mpeg")
+        self.send_header("Content-Length", str(len(audio)))
+        self.end_headers()
+        self.wfile.write(audio)
 
     # -- Featherless helpers for the easy screen
     def ai_request(self):

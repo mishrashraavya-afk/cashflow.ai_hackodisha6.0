@@ -16,6 +16,8 @@ services:
           property: connectionString
       - key: FEATHERLESS_API_KEY
         sync: false
+      - key: GNANI_API_KEY
+        sync: false
       - key: CONTACT_EMAIL
         sync: false
       - key: AI_DAILY_PER_USER

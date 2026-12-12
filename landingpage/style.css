@@ -787,3 +787,8 @@ img { display: block; max-width: 100%; }
 .seal-core .ic { width: 18px; height: 18px; }
 .app-side li span .ic { width: 1em; height: 1em; }
 .app kbd .ic { width: 0.9em; height: 0.9em; }
+
+/* GSAP (motion.js) drives these instead of the CSS animations above. */
+.gsap-on .reveal { transition: none; }
+.gsap-on .hero-title .line { animation: none; }
+.gsap-on .float-card { animation: bob 7s 2.4s ease-in-out infinite; }

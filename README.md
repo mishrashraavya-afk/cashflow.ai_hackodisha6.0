@@ -58,7 +58,8 @@ CashFlow AI gives educational estimates. It is not financial advice.
 |---|---|
 | Frontend | HTML, CSS, plain JavaScript (no framework, no build step) |
 | Charts | Chart.js 4.4.7 from jsDelivr, pinned with an integrity hash |
-| Speech | Web Speech API (`SpeechRecognition`, `speechSynthesis`) |
+| Motion | GSAP 3.13 and ScrollTrigger (kept in `main frontend/vendor/`) |
+| Speech | gnani.ai Vachana (Hindi, English); Web Speech API otherwise |
 | Backend | Python 3.9+ standard library HTTP server |
 | Database | SQLite locally, PostgreSQL (`psycopg` 3) in production |
 | AI | Featherless AI, OpenAI-compatible API |
@@ -84,6 +85,9 @@ No packages are needed with SQLite. For AI features copy `backend/.env.example` 
 | Variable | Purpose | Default |
 |---|---|---|
 | `FEATHERLESS_API_KEY` | Required for AI | none |
+| `GNANI_API_KEY` | Enables gnani.ai voice | none |
+| `GNANI_VOICE` | Read-aloud voice | `Shivani` |
+| `VOICE_DAILY_PER_USER`, `VOICE_DAILY_TOTAL` | Voice calls per day | 150, 2000 |
 | `FEATHERLESS_MODEL` | Text model | `Qwen/Qwen2.5-7B-Instruct` |
 | `FEATHERLESS_VISION_MODEL` | Bill-photo model | `Qwen/Qwen2.5-VL-7B-Instruct` |
 | `DATABASE_URL` | Use Postgres instead of SQLite | empty |
@@ -125,6 +129,9 @@ The purchase check is calculated in code: **red** if money runs short, **yellow*
 | `POST /api/ai/chat` | Streaming assistant |
 | `POST /api/ai/entry`, `/api/ai/receipt` | Words or bill photo to a transaction |
 | `POST /api/ai/explain` | Plain-language purchase explanation |
+| `GET /api/voice/status` | Whether gnani.ai voice is on |
+| `POST /api/voice/transcribe` | WAV recording to text |
+| `POST /api/voice/speak` | Text to MP3 |
 
 ### Security
 - scrypt password hashing; HttpOnly, SameSite cookies (Secure over HTTPS); session tokens stored as hashes
@@ -191,6 +198,16 @@ render.yaml       deployment blueprint
 | Purchase explanation | Two short sentences in the user's language | Qwen2.5 7B Instruct |
 
 Without AI, amounts that are typed or spoken are still read on the device and the purchase answer is still calculated.
+
+### gnani.ai
+[gnani.ai](https://gnani.ai) Vachana APIs handle voice in Hindi and English for signed-in users.
+
+| Feature | What the user sees | Model |
+|---|---|---|
+| Speech to text | Speaking an entry, a purchase or a question | Prisma v3.0 |
+| Text to speech | The Listen buttons and spoken replies | Timbre v3.0 |
+
+Odia, the demo mode and any gnani.ai failure fall back to the browser's own speech engine.
 
 ### Graphify
 [Graphify](https://graphify.com) generated the code map of this project. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md).

@@ -86,6 +86,7 @@
 
     function stop() {
         runId++;
+        window.CashflowGnani?.stop();
         if (canSpeak) synth.cancel();
         setActive(null);
     }
@@ -135,6 +136,21 @@
         const clean = normalise(text || "");
         if (!clean || !canSpeak) return;
 
+        /* gnani.ai reads Hindi and English for signed-in users; the browser covers the rest. */
+        const gnani = window.CashflowGnani;
+        if (gnani?.ready(lang())) {
+            const run = ++runId;
+            setActive(button);
+            gnani.speak(chunk(clean), lang(), rate() < 1)
+                .then(() => { if (run === runId) setActive(null); })
+                .catch(() => { if (run === runId) speakInBrowser(clean, button); });
+            return;
+        }
+
+        speakInBrowser(clean, button);
+    }
+
+    function speakInBrowser(clean, button) {
         const code = LANG[lang()];
         const voice = pickVoice(code);
 

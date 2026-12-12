@@ -9,3 +9,4 @@ backups/
 *.db
 .vercel
 .env*
+screenshots/

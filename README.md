@@ -234,4 +234,4 @@ Without AI, amounts that are typed or spoken are still read on the device and th
 Odia and any gnani.ai failure fall back to the browser's own speech engine.
 
 ### Graphify
-[Graphify](https://graphify.com) generated a code map of the core app. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md). It was built before the Vercel, gnani.ai and animation files were added.
+[Graphify](https://graphify.com) generated the code map of this project. Open `graphify-out/graph.html` in a browser, or read [GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md).

@@ -7,3 +7,5 @@ graphify-out/manifest.json
 backups/
 .claude/
 *.db
+.vercel
+.env*

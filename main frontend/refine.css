@@ -504,3 +504,9 @@ select:focus, textarea:focus {
 }
 .account-card-actions { display: flex; flex-direction: column; gap: 10px; }
 .account-card-actions[hidden] { display: none; }
+
+/* Logo, top left */
+.brand-lockup { height: 32px; width: auto; max-width: 100%; opacity: .92; }
+.login-showcase > h2 { line-height: 0; align-self: flex-start; }
+.logo-on-light, [data-theme="dark"] .logo-on-dark { display: block; }
+[data-theme="dark"] .logo-on-light, .logo-on-dark { display: none; }

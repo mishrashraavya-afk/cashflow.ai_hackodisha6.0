@@ -136,23 +136,12 @@ img { display: block; max-width: 100%; }
 
 .wordmark {
     position: absolute;
-    top: 34px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--sans-thin);
-    font-weight: 300;
-    font-size: 19px;
-    letter-spacing: .5em;
-    color: var(--forest);
+    top: 28px;
+    left: 32px;
+    opacity: .9;
     z-index: 5;
 }
-.wordmark sup {
-    font-family: var(--roman);
-    font-size: 9px;
-    letter-spacing: .2em;
-    color: var(--gold);
-    margin-left: -.3em;
-}
+.wordmark img { display: block; height: 32px; width: auto; }
 
 .side-nav {
     position: absolute;
@@ -743,7 +732,8 @@ img { display: block; max-width: 100%; }
     .hero-card { border-radius: 22px; min-height: calc(100vh - 24px); }
     .side-nav, .monogram { display: none; }
     .seal { width: 78px; height: 78px; top: 80px; right: 18px; }
-    .wordmark { font-size: 15px; letter-spacing: .38em; top: 28px; }
+    .wordmark { top: 20px; left: 18px; }
+    .wordmark img { height: 26px; }
     .float-card { display: none; }
     .hero-title { font-size: 9.6vw; }
     .hero-sub { font-size: 18px; }
